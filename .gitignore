@@ -3,3 +3,7 @@ _raw_csdl.md
 tools/
 .DS_Store
 Thumbs.db
+output/
+.playwright-cli/
+__pycache__/
+.agents/

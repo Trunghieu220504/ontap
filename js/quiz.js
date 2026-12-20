@@ -2,6 +2,7 @@
 
 import * as storage from './storage.js';
 import { Timer, calculateDuration } from './timer.js';
+import { recordReview } from './study.js';
 
 export class Quiz {
   constructor(subject, questions, mode, onUpdate) {
@@ -15,6 +16,8 @@ export class Quiz {
     this.endTime = null;
     this.timer = null;
     this.submitted = false;
+    this.answerMode = 'instant';
+    this.optionOrders = {};
   }
 
   startTimer(durationMinutes) {
@@ -62,7 +65,7 @@ export class Quiz {
 
   selectAnswer(optionIndex) {
     const question = this.getCurrentQuestion();
-    if (this.answers[question.id]?.selected !== undefined) return false;
+    if (this.submitted || (this.answerMode !== 'exam' && this.answers[question.id]?.selected !== undefined)) return false;
 
     this.answers[question.id] = {
       ...this.answers[question.id],
@@ -71,19 +74,8 @@ export class Quiz {
 
     const isCorrect = optionIndex === question.answer;
 
-    // Lưu tiến độ
-    storage.saveProgress(this.subject.id, question.id, {
-      correct: isCorrect,
-      usedHint: this.answers[question.id]?.usedHint || false
-    });
-
-    // Thêm vào danh sách câu sai nếu sai
-    if (!isCorrect) {
-      storage.addWrongAnswer(this.subject.id, question.id);
-    } else {
-      // Xoá khỏi danh sách câu sai nếu trả lời đúng
-      storage.removeWrongAnswer(this.subject.id, question.id);
-    }
+    // Exam answers can be changed; record progress only after submission.
+    if (this.answerMode !== 'exam') recordReview(this.subject.id, question.id, isCorrect, this.answers[question.id]?.usedHint);
 
     this.onUpdate({ type: 'answer', isCorrect });
     this.saveSession();
@@ -154,6 +146,7 @@ export class Quiz {
       const selected = answer?.selected;
       const isCorrect = selected === q.answer;
       const isSkipped = selected === undefined;
+      if (this.answerMode === 'exam' && !isSkipped) recordReview(this.subject.id, q.id, isCorrect, answer?.usedHint);
 
       return {
         id: q.id,
@@ -164,6 +157,7 @@ export class Quiz {
         isCorrect,
         isSkipped,
         usedHint: answer?.usedHint || false,
+        optionOrder: this.optionOrders[q.id],
         explanation: q.explanation
       };
     });
@@ -189,13 +183,14 @@ export class Quiz {
         id: r.id,
         selected: r.selected,
         correct: r.isCorrect,
+        optionOrder: r.optionOrder,
         usedHint: r.usedHint
       }))
     });
 
     storage.clearCurrentSession();
 
-    return {
+    const result = {
       correct,
       incorrect,
       skipped,
@@ -203,6 +198,8 @@ export class Quiz {
       duration,
       results
     };
+    this.onUpdate({ type: 'submitted', result });
+    return result;
   }
 
   saveSession() {
@@ -212,6 +209,8 @@ export class Quiz {
       questions: this.questions.map(q => q.id),
       currentIndex: this.currentIndex,
       answers: this.answers,
+      answerMode: this.answerMode,
+      optionOrders: this.optionOrders,
       startTime: this.startTime,
       endTime: this.endTime
     });

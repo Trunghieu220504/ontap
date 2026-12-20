@@ -30,6 +30,34 @@ export function getProgress(subjectId) {
   }
 }
 
+export function getBookmarks(subjectId) {
+  try {
+    const values = JSON.parse(localStorage.getItem(`bookmarks_${subjectId}`) || '[]');
+    return Array.isArray(values) ? values : [];
+  } catch { return []; }
+}
+
+export function toggleBookmark(subjectId, questionId) {
+  const bookmarks = new Set(getBookmarks(subjectId));
+  if (bookmarks.has(questionId)) bookmarks.delete(questionId);
+  else bookmarks.add(questionId);
+  localStorage.setItem(`bookmarks_${subjectId}`, JSON.stringify([...bookmarks]));
+  return bookmarks.has(questionId);
+}
+
+export function getImportedSubjects() {
+  try {
+    const values = JSON.parse(localStorage.getItem('importedSubjects') || '[]');
+    return Array.isArray(values) ? values : [];
+  } catch { return []; }
+}
+
+export function saveImportedSubject(subject) {
+  const subjects = getImportedSubjects();
+  if (subjects.some(item => item.id === subject.id)) throw new Error('Mã môn học đã tồn tại.');
+  localStorage.setItem('importedSubjects', JSON.stringify([...subjects, subject]));
+}
+
 export function saveProgress(subjectId, questionId, data) {
   if (!checkStorage()) return;
   try {

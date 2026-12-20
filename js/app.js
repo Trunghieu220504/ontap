@@ -4,32 +4,52 @@ import * as storage from './storage.js';
 import { Quiz } from './quiz.js';
 import { calculateDuration } from './timer.js';
 import * as history from './history.js';
+import { escapeHtml, normalizeImport, optionOrder, questionGroups } from './study.js';
+import { setupStudyTools } from './study-ui.js';
 
 let subjects = [];
 let currentSubject = null;
 let currentQuiz = null;
 let lastResult = null;
+const subjectData = new Map();
+let selectedHistoryIndex = null;
+let studyTools;
+
+function refreshIcons() {
+    window.lucide?.createIcons({ attrs: { 'aria-hidden': 'true' } });
+}
+
+function answerLetter(question, index) {
+    const position = question.optionOrder?.indexOf(index) ?? index;
+    return String.fromCharCode(65 + position);
+}
+
+function stat(label, value) {
+    return `<div class="overview-stat"><div class="stat-label">${label}</div><div class="stat-value">${value}</div></div>`;
+}
 
 // Khởi tạo ứng dụng
 async function init() {
     try {
         subjects = await storage.loadSubjects();
-        renderSubjects();
-        setupEventHandlers();
-
-        // Khôi phục session nếu có
-        const session = storage.getCurrentSession();
-        if (session) {
-            const confirmResume = confirm('Bạn có bài chưa hoàn thành. Tiếp tục làm bài?');
-            if (confirmResume) {
-                await resumeSession(session);
-            } else {
-                storage.clearCurrentSession();
+        await Promise.all(subjects.map(async subject => {
+            subjectData.set(subject.id, await storage.loadSubjectData(subject.dataFile));
+        }));
+        for (const data of storage.getImportedSubjects()) {
+            if (!subjectData.has(data.id)) {
+                subjectData.set(data.id, data);
+                subjects.push({ id: data.id, name: data.name });
             }
         }
+        renderSubjects();
+        setupEventHandlers();
+        refreshIcons();
     } catch (error) {
         console.error('Lỗi khởi tạo:', error);
-        alert('Không thể tải dữ liệu môn học. Vui lòng kiểm tra file data/subjects.json');
+        const message = document.getElementById('app-error');
+        message.textContent = 'Không tải được môn học. Vui lòng kiểm tra kết nối và tải lại trang.';
+        message.classList.remove('hidden');
+        document.getElementById('subjects-list').replaceChildren();
     }
 }
 
@@ -38,15 +58,32 @@ function renderSubjects() {
     const list = document.getElementById('subjects-list');
     list.innerHTML = subjects.map(subject => {
         const progress = getSubjectProgress(subject.id);
+        const data = subjectData.get(subject.id);
+        const total = data.questions.length;
+        const reviewed = progress?.total || 0;
+        const percent = Math.round(reviewed / total * 100);
+        const wrong = storage.getWrongAnswers(subject.id).length;
         return `
             <button class="subject-card" data-subject-id="${subject.id}">
-                <div class="subject-name">${subject.name}</div>
-                <div class="subject-stats">
-                    ${progress ? ` ${progress.correct}/${progress.total} đúng (${progress.percent}%)` : 'Chưa làm'}
-                </div>
+                <span class="subject-card-top"><span class="subject-icon"><i data-lucide="${subject.id === 'csdl' ? 'database' : subject.id === 'qlda' ? 'folder-kanban' : 'book-open'}" aria-hidden="true"></i></span><span class="subject-code">${escapeHtml(subject.id.toUpperCase())}</span></span>
+                <span><span class="subject-name">${escapeHtml(subject.name)}</span><span class="subject-meta" style="display:block">${total} câu hỏi · ${data.chapters?.length || 0} chương</span></span>
+                <span class="subject-progress"><span class="progress-label"><span>Đã ôn ${reviewed}/${total} câu</span><span>${percent}%</span></span><progress value="${reviewed}" max="${total}" aria-label="Tiến độ ôn ${escapeHtml(subject.name)}"></progress></span>
+                <span class="subject-card-footer"><span>${wrong ? `${wrong} câu cần ôn lại` : (reviewed ? `${progress.percent}% đúng trong câu đã ôn` : 'Chưa bắt đầu')}</span><span class="subject-cta">Ôn tập<i data-lucide="arrow-up-right" aria-hidden="true"></i></span></span>
             </button>
         `;
     }).join('');
+    const totalQuestions = [...subjectData.values()].reduce((sum, data) => sum + data.questions.length, 0);
+    const reviewed = subjects.reduce((sum, subject) => sum + (getSubjectProgress(subject.id)?.total || 0), 0);
+    document.getElementById('subjects-count').textContent = `${subjects.length} môn`;
+    document.getElementById('study-overview').innerHTML = stat('Ngân hàng câu hỏi', totalQuestions) + stat('Câu đã ôn', `${reviewed} <small>/ ${totalQuestions} câu</small>`) + stat('Bài đã hoàn thành', storage.getHistory().length);
+    const session = storage.getCurrentSession();
+    document.getElementById('resume-session').classList.toggle('hidden', !session);
+    if (session) {
+        const name = subjects.find(subject => subject.id === session.subjectId)?.name || 'Bài ôn tập';
+        const answered = Object.values(session.answers || {}).filter(answer => answer.selected !== undefined).length;
+        document.getElementById('resume-info').textContent = `${name} · ${answered}/${session.questions.length} câu đã trả lời${session.endTime ? ' · Thời gian vẫn tiếp tục' : ''}`;
+    }
+    refreshIcons();
 }
 
 function getSubjectProgress(subjectId) {
@@ -66,7 +103,7 @@ function getSubjectProgress(subjectId) {
 async function selectSubject(subjectId) {
     try {
         const subject = subjects.find(s => s.id === subjectId);
-        currentSubject = await storage.loadSubjectData(subject.dataFile);
+        currentSubject = subjectData.get(subject.id) || await storage.loadSubjectData(subject.dataFile);
         storage.saveLastSubject(subjectId);
         renderModeScreen();
         showScreen('screen-mode');
@@ -89,9 +126,18 @@ function renderModeScreen() {
     const setCount = Math.ceil(totalQuestions / 50);
     document.getElementById('mode-sets-desc').textContent = `${setCount} đề`;
 
-    const wrongAnswers = storage.getWrongAnswers(currentSubject.id);
-    const wrongCount = wrongAnswers.length;
-    document.getElementById('mode-wrong-desc').textContent = wrongCount > 0 ? `${wrongCount} câu` : 'Chưa có';
+    const groups = questionGroups(currentSubject);
+    const wrongCount = groups.wrong.length;
+    document.getElementById('mode-wrong-desc').textContent = wrongCount > 0 ? `${wrongCount} câu cần ôn lại` : 'Chưa có câu cần ôn lại';
+    document.querySelector('[data-mode="wrong"]').disabled = wrongCount === 0;
+    document.querySelector('[data-mode="chapters"]').disabled = chapterCount === 0;
+    for (const group of ['unseen', 'marked', 'due']) {
+        const count = groups[group].length;
+        document.getElementById(`mode-${group}-desc`).textContent = count ? `${count} câu` : 'Chưa có câu';
+        document.querySelector(`[data-mode="${group}"]`).disabled = count === 0;
+    }
+    const progress = getSubjectProgress(currentSubject.id);
+    document.getElementById('subject-overview').innerHTML = stat('Tổng câu hỏi', totalQuestions) + stat('Đã ôn', `${progress?.total || 0} <small>câu</small>`) + stat('Tỷ lệ đúng khi ôn', progress ? `${progress.percent}%` : '—');
 }
 
 // Chọn chế độ
@@ -108,6 +154,14 @@ function selectMode(mode) {
         showScreen('screen-sets');
     } else if (mode === 'wrong') {
         startWrongMode();
+    } else if (mode === 'custom') {
+        studyTools.showCustom();
+    } else if (mode === 'flashcards') {
+        studyTools.showFlashcards();
+    } else {
+        const names = { unseen: 'Câu chưa làm', marked: 'Câu đánh dấu', due: 'Ôn đến hạn' };
+        const questions = questionGroups(currentSubject)[mode];
+        if (questions?.length) showTimeConfig(questions, names[mode]);
     }
 }
 
@@ -132,7 +186,7 @@ function renderChaptersScreen() {
                     <input type="checkbox" class="chapter-checkbox" value="${chapter.id}" data-count="${count}">
                     <div class="chapter-info">
                         ${badgeHtml}
-                        <span class="chapter-name">${chapter.name}</span>
+                        <span class="chapter-name">${escapeHtml(chapter.name)}</span>
                     </div>
                 </div>
                 <div class="chapter-row-right">
@@ -170,6 +224,7 @@ function updateChaptersSummary() {
     if (selectedQuestionsEl) selectedQuestionsEl.textContent = selectedQuestions;
 
     if (startBtn) {
+        startBtn.disabled = selectedQuestions === 0;
         startBtn.textContent = selectedQuestions > 0 
             ? `Bắt đầu (${selectedQuestions} câu)` 
             : 'Bắt đầu';
@@ -255,8 +310,10 @@ function startWrongMode() {
 function showTimeConfig(questions, modeName) {
     const count = questions.length;
     const minutes = calculateDuration(count);
+    document.getElementById('quiz-minutes').value = minutes;
+    document.getElementById('quiz-minutes').disabled = document.getElementById('checkbox-unlimited-time').checked;
 
-    document.getElementById('time-info').textContent = `${count} câu • ${minutes} phút`;
+    document.getElementById('time-info').textContent = `${currentSubject.name} · ${modeName} · ${count} câu · ${minutes} phút`;
 
     showScreen('screen-time-config');
 
@@ -265,16 +322,27 @@ function showTimeConfig(questions, modeName) {
 }
 
 function startQuiz() {
-    const { questions, modeName, minutes } = window._pendingQuiz;
     const unlimited = document.getElementById('checkbox-unlimited-time').checked;
+    const timeInput = document.getElementById('quiz-minutes');
+    if (!unlimited && !timeInput.reportValidity()) return;
+    if (storage.getCurrentSession() && !confirm('Bắt đầu bài mới sẽ thay thế bài đang lưu. Tiếp tục?')) return;
+    const { questions, modeName } = window._pendingQuiz;
+    const minutes = Number(timeInput.value);
     const answerMode = document.querySelector('input[name="answer-mode"]:checked')?.value || 'instant';
 
     currentQuiz = new Quiz(currentSubject, questions, modeName, handleQuizUpdate);
     currentQuiz.answerMode = answerMode; // 'instant' | 'exam'
+    if (document.getElementById('checkbox-shuffle-answers').checked) {
+        currentQuiz.optionOrders = Object.fromEntries(questions.map(question => [question.id, optionOrder(question)]));
+    }
+    document.getElementById('timer-display').textContent = 'Không giới hạn';
+    document.getElementById('timer-display').style.color = '';
+    document.getElementById('question-map').open = window.matchMedia('(min-width: 960px)').matches;
 
     if (!unlimited) {
         currentQuiz.startTimer(minutes);
     }
+    currentQuiz.saveSession();
 
     renderQuiz();
     showScreen('screen-quiz');
@@ -285,6 +353,9 @@ function startQuiz() {
 function renderQuiz() {
     document.getElementById('quiz-subject-name').textContent = currentSubject.name;
     document.getElementById('quiz-mode-name').textContent = currentQuiz.mode;
+    document.getElementById('btn-save-exit').title = currentQuiz.endTime
+        ? 'Lưu bài và về môn học. Thời gian làm bài vẫn tiếp tục.'
+        : 'Lưu bài và về môn học';
 
     renderQuestionNavigation();
     renderCurrentQuestion();
@@ -293,6 +364,7 @@ function renderQuiz() {
 function renderQuestionNavigation() {
     const nav = document.getElementById('question-navigation');
     const isExamMode = currentQuiz.answerMode === 'exam' && !currentQuiz.submitted;
+    const bookmarks = new Set(storage.getBookmarks(currentSubject.id));
 
     nav.innerHTML = currentQuiz.questions.map((q, i) => {
         const answer = currentQuiz.answers[q.id];
@@ -311,12 +383,21 @@ function renderQuestionNavigation() {
             }
         }
 
-        return `<button class="${className}" data-index="${i}">${i + 1}</button>`;
+        const state = answer?.selected === undefined ? 'Chưa trả lời' : (isExamMode ? 'Đã trả lời' : (answer.selected === q.answer ? 'Đúng' : 'Sai'));
+        const marked = bookmarks.has(q.id);
+        return `<button class="${className}${marked ? ' marked' : ''}" data-index="${i}" aria-label="Câu ${i + 1}: ${state}${marked ? ', đã đánh dấu' : ''}" title="Câu ${i + 1}: ${state}${marked ? ', đã đánh dấu' : ''}" ${i === currentQuiz.currentIndex ? 'aria-current="step"' : ''}>${i + 1}</button>`;
     }).join('');
+    const answered = currentQuiz.questions.length - currentQuiz.getUnansweredCount();
+    document.getElementById('answered-summary').textContent = `${answered}/${currentQuiz.questions.length} câu đã trả lời`;
+    const progress = document.getElementById('quiz-progress');
+    progress.max = currentQuiz.questions.length;
+    progress.value = answered;
+    document.getElementById('btn-next-unanswered').disabled = currentQuiz.getUnansweredCount() === 0;
 
     nav.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             currentQuiz.goToQuestion(parseInt(btn.dataset.index));
+            document.getElementById('question-text').focus({ preventScroll: true });
         });
     });
 }
@@ -328,13 +409,19 @@ function renderCurrentQuestion() {
     const isExamMode = currentQuiz.answerMode === 'exam' && !currentQuiz.submitted;
     // In exam mode, treat as "not yet revealed" until submitted
     const showResult = isAnswered && !isExamMode;
+    const order = currentQuiz.optionOrders[question.id] || [0, 1, 2, 3];
+    const bookmark = document.getElementById('btn-bookmark');
+    const marked = storage.getBookmarks(currentSubject.id).includes(question.id);
+    bookmark.setAttribute('aria-pressed', String(marked));
+    bookmark.setAttribute('aria-label', marked ? 'Bỏ đánh dấu câu hỏi' : 'Đánh dấu câu hỏi');
+    bookmark.title = bookmark.getAttribute('aria-label');
 
     const qNum = currentQuiz.currentIndex + 1;
     const totalQ = currentQuiz.questions.length;
     const cleanText = question.text.replace(/^câu\s*\d+\s*[:.]\s*/i, '');
 
     document.getElementById('question-text').innerHTML = `
-        <span class="question-number">Câu ${qNum}:</span> <span class="question-content">${cleanText}</span>
+        <span class="question-number">Câu ${qNum}:</span> <span class="question-content">${escapeHtml(cleanText)}</span>
     `;
 
     const progressBadge = document.getElementById('question-progress-badge');
@@ -342,7 +429,8 @@ function renderCurrentQuestion() {
         progressBadge.textContent = `Câu ${qNum} / ${totalQ}`;
     }
 
-    const optionsHtml = question.options.map((option, i) => {
+    const optionsHtml = order.map((i, position) => {
+        const option = question.options[i];
         let className = 'option';
 
         if (showResult) {
@@ -352,17 +440,15 @@ function renderCurrentQuestion() {
                 className += ' selected';
                 if (i !== question.answer) className += ' incorrect';
             }
-            className += ' disabled';
         } else if (isAnswered && isExamMode) {
             // Exam mode: only highlight selected, no color feedback
             if (i === answer.selected) className += ' selected exam-selected';
-            className += ' disabled';
         }
 
         return `
-            <button class="${className}" data-index="${i}">
-                <span class="option-label">${String.fromCharCode(65 + i)}</span>
-                <span class="option-text">${option}</span>
+            <button class="${className}" data-index="${i}" aria-pressed="${answer?.selected === i}" ${showResult ? 'disabled' : ''}>
+                <span class="option-label">${String.fromCharCode(65 + position)}</span>
+                <span class="option-text">${escapeHtml(option)}</span>
             </button>
         `;
     }).join('');
@@ -370,14 +456,23 @@ function renderCurrentQuestion() {
     const optionsContainer = document.getElementById('question-options');
     optionsContainer.innerHTML = optionsHtml;
 
-    if (!isAnswered) {
+    if (!isAnswered || isExamMode) {
         optionsContainer.querySelectorAll('.option').forEach(btn => {
             btn.addEventListener('click', () => {
                 const index = parseInt(btn.dataset.index);
                 currentQuiz.selectAnswer(index);
+                if (isExamMode) {
+                    optionsContainer.querySelector(`[data-index="${index}"]`).focus({ preventScroll: true });
+                } else {
+                    document.getElementById('answer-feedback').focus({ preventScroll: true });
+                }
             });
         });
     }
+
+    const feedback = document.getElementById('answer-feedback');
+    feedback.className = `answer-feedback ${showResult ? (answer.selected === question.answer ? 'correct' : 'incorrect') : 'hidden'}`;
+    feedback.textContent = showResult ? (answer.selected === question.answer ? 'Chính xác.' : `Chưa chính xác. Đáp án đúng là ${String.fromCharCode(65 + order.indexOf(question.answer))}.`) : '';
 
     // Gợi ý — ẩn trong chế độ thi
     const hintBtn = document.getElementById('btn-hint');
@@ -438,21 +533,21 @@ function handleQuizUpdate(update) {
     } else if (update.type === 'navigate') {
         renderCurrentQuestion();
         renderQuestionNavigation();
+    } else if (update.type === 'submitted') {
+        lastResult = update.result;
+        renderResult(update.result);
+        showScreen('screen-result');
     }
 }
 
 // Nộp bài
 function submitQuiz() {
-    const result = currentQuiz.submit();
-    if (!result) return;
-
-    lastResult = result;
-    renderResult(result);
-    showScreen('screen-result');
+    currentQuiz.submit();
 }
 
 // Hiển thị kết quả
 function renderResult(result) {
+    document.getElementById('checkbox-filter-wrong').checked = false;
     const summary = document.getElementById('result-summary');
     summary.innerHTML = `
         <div class="result-stat">
@@ -488,6 +583,10 @@ function renderResultQuestions(results, filterWrong) {
     const filtered = filterWrong ? results.filter(r => !r.isCorrect) : results;
 
     const details = document.getElementById('result-details');
+    if (filtered.length === 0) {
+        details.innerHTML = '<p class="empty-state">Không có câu sai hoặc bỏ qua trong bài này.</p>';
+        return;
+    }
     details.innerHTML = filtered.map(r => {
         const actualIndex = results.indexOf(r);
         const badge = r.isSkipped ? 'skipped' : (r.isCorrect ? 'correct' : 'incorrect');
@@ -499,17 +598,17 @@ function renderResultQuestions(results, filterWrong) {
                     <strong>Câu ${actualIndex + 1}</strong>
                     <span class="badge ${badge}">${badgeText}</span>
                 </div>
-                <div style="margin-bottom: 12px;">${r.text}</div>
+                    <div style="margin-bottom: 12px;">${escapeHtml(r.text)}</div>
                 ${r.selected !== undefined ? `
                     <div class="answer-line">
-                        Bạn chọn: <strong>${String.fromCharCode(65 + r.selected)}. ${r.options[r.selected]}</strong>
+                        Bạn chọn: <strong>${answerLetter(r, r.selected)}. ${escapeHtml(r.options[r.selected])}</strong>
                     </div>
                 ` : ''}
                 <div class="answer-line">
-                    Đáp án đúng: <strong style="color: var(--correct)">${String.fromCharCode(65 + r.answer)}. ${r.options[r.answer]}</strong>
+                    Đáp án đúng: <strong style="color: var(--correct)">${answerLetter(r, r.answer)}. ${escapeHtml(r.options[r.answer])}</strong>
                 </div>
                 ${r.usedHint ? '<div class="answer-line" style="font-style: italic;">Đã dùng gợi ý</div>' : ''}
-                ${r.explanation ? `<div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.875rem;">${r.explanation}</div>` : ''}
+                ${r.explanation ? `<div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.875rem;">${escapeHtml(r.explanation)}</div>` : ''}
             </div>
         `;
     }).join('');
@@ -537,7 +636,7 @@ function redoWrongFromResult() {
 async function resumeSession(session) {
     try {
         const subject = subjects.find(s => s.id === session.subjectId);
-        currentSubject = await storage.loadSubjectData(subject.dataFile);
+        currentSubject = subjectData.get(subject.id) || await storage.loadSubjectData(subject.dataFile);
 
         const questions = session.questions
             .map(id => currentSubject.questions.find(q => q.id === id))
@@ -548,13 +647,19 @@ async function resumeSession(session) {
         }
 
         currentQuiz = new Quiz(currentSubject, questions, session.mode, handleQuizUpdate);
-        currentQuiz.currentIndex = session.currentIndex;
-        currentQuiz.answers = session.answers;
+        currentQuiz.currentIndex = Math.max(0, Math.min(session.currentIndex || 0, questions.length - 1));
+        currentQuiz.answers = session.answers || {};
         currentQuiz.startTime = session.startTime;
+        currentQuiz.answerMode = session.answerMode || 'instant';
+        currentQuiz.optionOrders = session.optionOrders || {};
+        document.getElementById('timer-display').textContent = 'Không giới hạn';
+        document.getElementById('timer-display').style.color = '';
+        document.getElementById('question-map').open = window.matchMedia('(min-width: 960px)').matches;
 
         if (session.endTime) {
             currentQuiz.restoreTimer(session.endTime);
         }
+        if (currentQuiz.submitted) return;
 
         renderQuiz();
         showScreen('screen-quiz');
@@ -569,10 +674,16 @@ async function resumeSession(session) {
 function showHistoryScreen() {
     const container = document.getElementById('history-list');
     history.renderHistoryList(container, viewHistoryDetail);
+    const records = storage.getHistory();
+    const average = records.length ? (records.reduce((sum, record) => sum + Number(record.score), 0) / records.length).toFixed(1) : '—';
+    document.getElementById('history-overview').innerHTML = stat('Bài đã hoàn thành', records.length) + stat('Điểm trung bình', average) + stat('Tổng thời gian', `${Math.floor(records.reduce((sum, record) => sum + record.duration, 0) / 60)} <small>phút</small>`);
+    document.getElementById('btn-clear-history').disabled = records.length === 0;
+    document.getElementById('btn-export-history').disabled = records.length === 0;
     showScreen('screen-history');
 }
 
-function viewHistoryDetail(record) {
+function viewHistoryDetail(record, index) {
+    selectedHistoryIndex = index;
     const container = document.getElementById('history-detail-summary');
     const questionsContainer = document.getElementById('history-detail-questions');
 
@@ -584,34 +695,34 @@ function viewHistoryDetail(record) {
     }
 
     // Load subject data và render
-    storage.loadSubjectData(subject.dataFile).then(subjectData => {
+    Promise.resolve(subjectData.get(subject.id) || storage.loadSubjectData(subject.dataFile)).then(subjectData => {
         const questions = record.questions.map(q => {
             const question = subjectData.questions.find(sq => sq.id === q.id);
             return question ? { ...question, ...q } : null;
         }).filter(q => q);
 
         container.innerHTML = `
-            <div class="card">
-                <h2>${record.subjectName} - ${record.mode}</h2>
+            <div class="history-detail-heading">
+                <h2>${escapeHtml(record.subjectName)} - ${escapeHtml(record.mode)}</h2>
                 <p style="color: var(--text-light); margin-bottom: 20px;">
                     ${formatDate(record.timestamp)} • ${formatDuration(record.duration)}
                 </p>
 
                 <div class="result-summary">
                     <div class="result-stat">
-                        <div class="value">${record.score}</div>
+                        <div class="value">${escapeHtml(record.score)}</div>
                         <div class="label">Điểm</div>
                     </div>
                     <div class="result-stat">
-                        <div class="value" style="color: var(--correct)">${record.correct}</div>
+                        <div class="value" style="color: var(--correct)">${escapeHtml(record.correct)}</div>
                         <div class="label">Đúng</div>
                     </div>
                     <div class="result-stat">
-                        <div class="value" style="color: var(--incorrect)">${record.incorrect}</div>
+                        <div class="value" style="color: var(--incorrect)">${escapeHtml(record.incorrect)}</div>
                         <div class="label">Sai</div>
                     </div>
                     <div class="result-stat">
-                        <div class="value" style="color: var(--text-light)">${record.skipped}</div>
+                        <div class="value" style="color: var(--text-light)">${escapeHtml(record.skipped)}</div>
                         <div class="label">Bỏ qua</div>
                     </div>
                 </div>
@@ -626,17 +737,17 @@ function viewHistoryDetail(record) {
                         ${q.correct ? 'Đúng' : (q.selected !== undefined ? 'Sai' : 'Bỏ qua')}
                     </span>
                 </div>
-                <div style="margin-bottom: 12px;">${q.text}</div>
+                <div style="margin-bottom: 12px;">${escapeHtml(q.text)}</div>
                 ${q.selected !== undefined ? `
                     <div class="answer-line">
-                        Bạn chọn: <strong>${String.fromCharCode(65 + q.selected)}. ${q.options[q.selected]}</strong>
+                        Bạn chọn: <strong>${answerLetter(q, q.selected)}. ${escapeHtml(q.options[q.selected])}</strong>
                     </div>
                 ` : ''}
                 <div class="answer-line">
-                    Đáp án đúng: <strong style="color: var(--correct)">${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}</strong>
+                    Đáp án đúng: <strong style="color: var(--correct)">${answerLetter(q, q.answer)}. ${escapeHtml(q.options[q.answer])}</strong>
                 </div>
                 ${q.usedHint ? '<div class="answer-line" style="font-style: italic;">Đã dùng gợi ý</div>' : ''}
-                ${q.explanation ? `<div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.875rem;">${q.explanation}</div>` : ''}
+                ${q.explanation ? `<div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.875rem;">${escapeHtml(q.explanation)}</div>` : ''}
             </div>
         `).join('');
 
@@ -651,6 +762,28 @@ function viewHistoryDetail(record) {
 function showScreen(screenId) {
     document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
     document.getElementById(screenId).classList.remove('hidden');
+    document.body.classList.toggle('is-quizzing', screenId === 'screen-quiz');
+    document.getElementById('nav-subjects').toggleAttribute('aria-current', !screenId.includes('history'));
+    document.getElementById('nav-history').toggleAttribute('aria-current', screenId.includes('history'));
+    const activeNav = document.querySelector('.nav-link[aria-current]');
+    activeNav?.setAttribute('aria-current', 'page');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const heading = document.querySelector(`#${screenId} h1, #${screenId} h2, #${screenId} #question-text`);
+    if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+    }
+    refreshIcons();
+}
+
+function goHome() {
+    if (currentQuiz && !currentQuiz.submitted) {
+        currentQuiz.saveSession();
+        currentQuiz.timer?.stop();
+    }
+    currentQuiz = null;
+    renderSubjects();
+    showScreen('screen-subjects');
 }
 
 // Xáo trộn mảng
@@ -680,6 +813,70 @@ function formatDate(timestamp) {
 
 // Thiết lập sự kiện
 function setupEventHandlers() {
+    setupAppPreferences();
+    studyTools = setupStudyTools({
+        getSubject: () => currentSubject, showScreen, showTimeConfig, refreshIcons,
+        returnToMode: () => { renderModeScreen(); showScreen('screen-mode'); }
+    });
+    document.getElementById('btn-import-subject').addEventListener('click', () => document.getElementById('file-import-subject').click());
+    document.getElementById('file-import-subject').addEventListener('change', async event => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const status = document.getElementById('import-subject-status');
+        try {
+            const data = normalizeImport(JSON.parse(await file.text()));
+            if (subjectData.has(data.id) || subjects.some(subject => subject.name === data.name)) throw new Error('Môn học này đã tồn tại.');
+            storage.saveImportedSubject(data);
+            subjectData.set(data.id, data);
+            subjects.push({ id: data.id, name: data.name });
+            renderSubjects();
+            status.className = 'notice info';
+            status.textContent = `Đã thêm ${data.name} (${data.questions.length} câu). Dữ liệu được lưu trên trình duyệt này.`;
+        } catch (error) {
+            status.className = 'notice error';
+            status.textContent = `Không thể nhập môn học. ${error.message}`;
+        } finally { event.target.value = ''; }
+    });
+    document.getElementById('checkbox-unlimited-time').addEventListener('change', event => {
+        document.getElementById('quiz-minutes').disabled = event.target.checked;
+    });
+    document.getElementById('btn-bookmark').addEventListener('click', () => {
+        try {
+            storage.toggleBookmark(currentSubject.id, currentQuiz.getCurrentQuestion().id);
+            renderCurrentQuestion();
+            renderQuestionNavigation();
+        } catch { alert('Không thể lưu đánh dấu. Vui lòng kiểm tra bộ nhớ trình duyệt.'); }
+    });
+    document.getElementById('btn-home').addEventListener('click', goHome);
+    document.getElementById('nav-subjects').addEventListener('click', goHome);
+    document.getElementById('nav-history').addEventListener('click', showHistoryScreen);
+    document.getElementById('btn-save-exit').addEventListener('click', goHome);
+    document.getElementById('btn-resume').addEventListener('click', async event => {
+        const button = event.currentTarget;
+        const session = storage.getCurrentSession();
+        if (!session) return;
+        button.disabled = true;
+        try {
+            await resumeSession(session);
+        } finally {
+            button.disabled = false;
+        }
+    });
+    document.getElementById('btn-discard-session').addEventListener('click', () => {
+        if (!confirm('Bỏ bài đang làm? Các câu trả lời trong bài này sẽ không được lưu vào lịch sử.')) return;
+        storage.clearCurrentSession();
+        renderSubjects();
+    });
+    document.getElementById('btn-next-unanswered').addEventListener('click', () => {
+        for (let offset = 1; offset <= currentQuiz.questions.length; offset++) {
+            const index = (currentQuiz.currentIndex + offset) % currentQuiz.questions.length;
+            if (currentQuiz.answers[currentQuiz.questions[index].id]?.selected === undefined) {
+                currentQuiz.goToQuestion(index);
+                document.getElementById('question-text').focus({ preventScroll: true });
+                break;
+            }
+        }
+    });
     // Chọn môn
     document.getElementById('subjects-list').addEventListener('click', e => {
         const card = e.target.closest('.subject-card');
@@ -769,7 +966,12 @@ function setupEventHandlers() {
     // History
     document.getElementById('btn-view-history').addEventListener('click', showHistoryScreen);
     document.getElementById('btn-back-from-history').addEventListener('click', () => {
-        showScreen('screen-mode');
+        if (currentSubject) {
+            renderModeScreen();
+            showScreen('screen-mode');
+        } else {
+            goHome();
+        }
     });
     document.getElementById('btn-back-to-history').addEventListener('click', () => {
         showHistoryScreen();
@@ -808,7 +1010,11 @@ function setupEventHandlers() {
     });
 
     document.getElementById('btn-delete-history-item').addEventListener('click', () => {
-        // This will be handled in viewHistoryDetail
+        if (selectedHistoryIndex !== null && confirm('Xoá bài làm này khỏi lịch sử?')) {
+            storage.deleteHistory(selectedHistoryIndex);
+            selectedHistoryIndex = null;
+            showHistoryScreen();
+        }
     });
 
     // Xử lý thoát trang
@@ -818,6 +1024,48 @@ function setupEventHandlers() {
             e.returnValue = '';
         }
     });
+}
+
+function setupAppPreferences() {
+    const themeButton = document.getElementById('btn-theme');
+    const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+    function applyTheme(dark) {
+        document.documentElement.classList.add('theme-changing');
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        themeButton.setAttribute('aria-pressed', String(dark));
+        themeButton.setAttribute('aria-label', dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
+        themeButton.title = themeButton.getAttribute('aria-label');
+        themeButton.innerHTML = `<i data-lucide="${dark ? 'sun' : 'moon'}" aria-hidden="true"></i>`;
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#171c23' : '#ffffff';
+        refreshIcons();
+        requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('theme-changing')));
+    }
+    let savedTheme = localStorage.getItem('theme');
+    applyTheme(savedTheme ? savedTheme === 'dark' : themeMedia.matches);
+    themeMedia.addEventListener('change', event => { if (!savedTheme) applyTheme(event.matches); });
+    themeButton.addEventListener('click', () => {
+        savedTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', savedTheme);
+        applyTheme(savedTheme === 'dark');
+    });
+    const installButton = document.getElementById('btn-install');
+    let installPrompt;
+    window.addEventListener('beforeinstallprompt', event => {
+        event.preventDefault();
+        installPrompt = event;
+        installButton.classList.remove('hidden');
+    });
+    installButton.addEventListener('click', async () => {
+        if (!installPrompt) return;
+        await installPrompt.prompt();
+        installPrompt = null;
+        installButton.classList.add('hidden');
+    });
+    window.addEventListener('appinstalled', () => installButton.classList.add('hidden'));
+}
+
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Không thể bật chế độ ngoại tuyến:', error));
 }
 
 init();

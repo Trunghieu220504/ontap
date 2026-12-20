@@ -4,52 +4,158 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ôn tập trắc nghiệm</title>
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div id="app">
+    <a class="skip-link" href="#app">Đến nội dung chính</a>
+    <header class="app-header">
+        <div class="header-inner">
+            <button id="btn-home" class="brand" aria-label="Ôn trắc nghiệm, về môn học">
+                <span class="brand-mark"><i data-lucide="book-open-check" aria-hidden="true"></i></span>
+                <span>Ôn trắc nghiệm</span>
+            </button>
+            <nav class="main-nav" aria-label="Điều hướng chính">
+                <button id="nav-subjects" class="nav-link" aria-current="page"><i data-lucide="library" aria-hidden="true"></i><span>Môn học</span></button>
+                <button id="nav-history" class="nav-link"><i data-lucide="history" aria-hidden="true"></i><span>Lịch sử</span></button>
+                <button id="btn-install" class="nav-link hidden" aria-label="Cài ứng dụng" title="Cài ứng dụng"><i data-lucide="download" aria-hidden="true"></i><span>Cài đặt</span></button>
+            </nav>
+            <button id="btn-theme" class="btn-secondary btn-icon" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng tối" aria-pressed="false"><i data-lucide="moon" aria-hidden="true"></i></button>
+        </div>
+    </header>
+    <main id="app" tabindex="-1">
         <!-- Màn chọn môn -->
         <div id="screen-subjects" class="screen">
             <div class="container">
-                <h1>Chọn môn học</h1>
-                <div id="subjects-list"></div>
+                <div class="page-heading">
+                    <div><p class="eyebrow">Góc học tập</p><h1>Hôm nay bạn muốn ôn môn nào?</h1></div>
+                </div>
+                <div id="app-error" class="notice error hidden" role="alert"></div>
+                <section id="study-overview" class="overview-strip" aria-label="Tổng quan học tập"></section>
+                <section id="resume-session" class="resume-band hidden" aria-label="Bài đang làm">
+                    <div class="resume-info"><i data-lucide="rotate-ccw" aria-hidden="true"></i><div><h2>Bài đang làm</h2><p id="resume-info"></p></div></div>
+                    <div class="action-row"><button id="btn-resume" class="btn-primary"><i data-lucide="play" aria-hidden="true"></i>Tiếp tục</button><button id="btn-discard-session" class="btn-icon btn-secondary" title="Bỏ bài đang làm" aria-label="Bỏ bài đang làm"><i data-lucide="x" aria-hidden="true"></i></button></div>
+                </section>
+                <div class="section-heading"><h2>Môn học của bạn <span id="subjects-count" class="muted"></span></h2><button id="btn-import-subject" class="btn-secondary"><i data-lucide="plus" aria-hidden="true"></i>Thêm môn học</button></div>
+                <input type="file" id="file-import-subject" accept=".json,application/json" class="hidden">
+                <p id="import-subject-status" class="hidden notice" role="status"></p>
+                <div id="subjects-list" aria-live="polite"><p class="empty-state">Đang tải môn học…</p></div>
             </div>
         </div>
 
         <!-- Màn chọn chế độ -->
         <div id="screen-mode" class="screen hidden">
             <div class="container">
-                <button id="btn-back-to-subjects" class="btn-secondary">← Đổi môn</button>
-                <h1 id="mode-subject-name"></h1>
+                <button id="btn-back-to-subjects" class="btn-back btn-secondary"><i data-lucide="arrow-left" aria-hidden="true"></i>Đổi môn</button>
+                <div class="page-heading"><div><p class="eyebrow">Ôn tập</p><h1 id="mode-subject-name"></h1></div></div>
+                <div id="subject-overview" class="overview-strip" aria-label="Tiến độ môn học"></div>
+                <div class="section-heading"><h2>Luyện tập</h2></div>
                 <div class="mode-grid">
                     <button class="mode-btn" data-mode="all">
+                        <span class="mode-icon"><i data-lucide="layers" aria-hidden="true"></i></span>
                         <div class="mode-title">Tất cả câu hỏi</div>
                         <div class="mode-desc" id="mode-all-desc"></div>
                     </button>
                     <button class="mode-btn" data-mode="chapters">
+                        <span class="mode-icon"><i data-lucide="list-tree" aria-hidden="true"></i></span>
                         <div class="mode-title">Theo chương</div>
                         <div class="mode-desc" id="mode-chapters-desc"></div>
                     </button>
                     <button class="mode-btn" data-mode="sets">
+                        <span class="mode-icon"><i data-lucide="notebook-pen" aria-hidden="true"></i></span>
                         <div class="mode-title">Theo đề 50 câu</div>
                         <div class="mode-desc" id="mode-sets-desc"></div>
                     </button>
+                    <button class="mode-btn" data-mode="custom">
+                        <span class="mode-icon"><i data-lucide="sliders-horizontal" aria-hidden="true"></i></span>
+                        <div class="mode-title">Đề tùy chỉnh</div><div class="mode-desc">Chọn số câu và phạm vi</div>
+                    </button>
+                </div>
+                <div class="section-heading"><h2>Ôn lại & ghi nhớ</h2></div>
+                <div class="mode-grid review-grid">
                     <button class="mode-btn" data-mode="wrong">
+                        <span class="mode-icon"><i data-lucide="rotate-ccw" aria-hidden="true"></i></span>
                         <div class="mode-title">Câu đã làm sai</div>
                         <div class="mode-desc" id="mode-wrong-desc"></div>
                     </button>
+                    <button class="mode-btn" data-mode="unseen"><span class="mode-icon"><i data-lucide="circle-dashed" aria-hidden="true"></i></span><div class="mode-title">Câu chưa làm</div><div class="mode-desc" id="mode-unseen-desc"></div></button>
+                    <button class="mode-btn" data-mode="marked"><span class="mode-icon"><i data-lucide="bookmark" aria-hidden="true"></i></span><div class="mode-title">Câu đánh dấu</div><div class="mode-desc" id="mode-marked-desc"></div></button>
+                    <button class="mode-btn" data-mode="due"><span class="mode-icon"><i data-lucide="calendar-clock" aria-hidden="true"></i></span><div class="mode-title">Ôn đến hạn</div><div class="mode-desc" id="mode-due-desc"></div></button>
+                    <button class="mode-btn" data-mode="flashcards"><span class="mode-icon"><i data-lucide="copy" aria-hidden="true"></i></span><div class="mode-title">Flashcard</div><div class="mode-desc">Tự kiểm tra khả năng ghi nhớ</div></button>
                 </div>
-                <button id="btn-view-history" class="btn-secondary" style="margin-top: 20px">Xem lịch sử</button>
+                <div class="section-heading"><h2>Công cụ học tập</h2></div>
+                <div class="action-row subject-tools">
+                    <button id="btn-stats" class="btn-secondary"><i data-lucide="chart-no-axes-column" aria-hidden="true"></i>Thống kê theo chương</button>
+                    <button id="btn-bank" class="btn-secondary"><i data-lucide="search" aria-hidden="true"></i>Ngân hàng câu hỏi</button>
+                    <button id="btn-view-history" class="btn-secondary"><i data-lucide="history" aria-hidden="true"></i>Lịch sử làm bài</button>
+                </div>
             </div>
         </div>
+
+        <section id="screen-custom" class="screen hidden">
+            <div class="container narrow-container">
+                <button class="btn-back btn-secondary back-to-study"><i data-lucide="arrow-left" aria-hidden="true"></i>Quay lại</button>
+                <h1>Đề tùy chỉnh</h1>
+                <form id="custom-form" class="config-section">
+                    <label class="field-label" for="custom-chapter">Phạm vi</label>
+                    <select id="custom-chapter"></select>
+                    <label class="field-label" for="custom-count">Số câu</label>
+                    <div class="action-row"><input id="custom-count" type="number" min="1" required value="20"><div class="action-row quick-counts"><button type="button" class="btn-secondary btn-sm" data-count="10">10</button><button type="button" class="btn-secondary btn-sm" data-count="20">20</button><button type="button" class="btn-secondary btn-sm" data-count="30">30</button><button type="button" class="btn-secondary btn-sm" data-count="50">50</button></div></div>
+                    <p class="muted" id="custom-available"></p>
+                    <button type="submit" class="btn-primary config-actions">Thiết lập bài làm <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <section id="screen-statistics" class="screen hidden">
+            <div class="container">
+                <button class="btn-back btn-secondary back-to-study"><i data-lucide="arrow-left" aria-hidden="true"></i>Quay lại</button>
+                <h1>Thống kê theo chương</h1>
+                <p id="statistics-subject" class="muted"></p>
+                <div id="chapter-statistics" class="chapter-statistics"></div>
+            </div>
+        </section>
+
+        <section id="screen-bank" class="screen hidden">
+            <div class="container">
+                <button class="btn-back btn-secondary back-to-study"><i data-lucide="arrow-left" aria-hidden="true"></i>Quay lại</button>
+                <h1>Ngân hàng câu hỏi</h1>
+                <div class="filter-bar">
+                    <label class="field"><span>Từ khóa</span><input id="bank-search" type="search" placeholder="Tìm câu hỏi hoặc đáp án"></label>
+                    <label class="field"><span>Chương</span><select id="bank-chapter"></select></label>
+                    <label class="field"><span>Trạng thái</span><select id="bank-filter"><option value="all">Tất cả</option><option value="unseen">Chưa làm</option><option value="marked">Đã đánh dấu</option><option value="wrong">Làm sai</option><option value="due">Đến hạn ôn</option></select></label>
+                </div>
+                <div class="section-heading"><p id="bank-count" class="muted" role="status"></p><button id="btn-bank-practice" class="btn-primary">Luyện các câu này</button></div>
+                <div id="bank-list" class="bank-list"></div>
+                <div class="pagination"><button id="bank-prev" class="btn-secondary"><i data-lucide="arrow-left" aria-hidden="true"></i>Trước</button><span id="bank-page" class="muted"></span><button id="bank-next" class="btn-secondary">Sau<i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+            </div>
+        </section>
+
+        <section id="screen-flashcards" class="screen hidden">
+            <div class="container narrow-container">
+                <button class="btn-back btn-secondary back-to-study"><i data-lucide="arrow-left" aria-hidden="true"></i>Quay lại</button>
+                <h1>Flashcard</h1>
+                <div class="filter-bar"><label class="field"><span>Chọn nhóm câu</span><select id="flash-group"><option value="all">Tất cả</option><option value="due">Đến hạn ôn</option><option value="marked">Đã đánh dấu</option><option value="wrong">Làm sai</option><option value="unseen">Chưa làm</option></select></label><button id="flash-restart" class="btn-secondary"><i data-lucide="refresh-cw" aria-hidden="true"></i>Trộn thẻ</button></div>
+                <div id="flash-content" class="flash-content">
+                    <p id="flash-count" class="muted" role="status"></p>
+                    <progress id="flash-progress" max="1" value="0" aria-label="Tiến độ flashcard"></progress>
+                    <div id="flash-card" class="flash-card"><p id="flash-question"></p><div id="flash-answer" class="hidden"><h2>Đáp án</h2><p id="flash-answer-text"></p><p id="flash-explanation" class="muted"></p></div></div>
+                    <div class="action-row flash-actions"><button id="flash-reveal" class="btn-primary">Hiện đáp án</button><button id="flash-forgot" class="btn-secondary hidden">Chưa nhớ</button><button id="flash-known" class="btn-primary hidden">Đã nhớ</button><button id="flash-skip" class="btn-secondary">Bỏ qua<i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+                </div>
+                <div id="flash-empty" class="empty-state hidden" role="status"></div>
+            </div>
+        </section>
 
         <!-- Màn chọn chương -->
         <div id="screen-chapters" class="screen hidden">
             <div class="container">
                 <div class="screen-top-bar">
-                    <button id="btn-back-to-mode" class="btn-secondary">← Quay lại</button>
+                    <button id="btn-back-to-mode" class="btn-back btn-secondary"><i data-lucide="arrow-left" aria-hidden="true"></i>Quay lại</button>
                 </div>
-                <h2>Chọn chương</h2>
+                <h1>Chọn chương</h1>
                 <div class="chapters-toolbar">
                     <div class="chapters-summary">
                         Đã chọn: <strong id="selected-chapters-count">0</strong>/<span id="total-chapters-count">0</span> chương (<strong id="selected-questions-count">0</strong> câu)
@@ -70,9 +176,9 @@
         <div id="screen-sets" class="screen hidden">
             <div class="container">
                 <div class="screen-top-bar">
-                    <button id="btn-back-to-mode-sets" class="btn-secondary">← Quay lại</button>
+                    <button id="btn-back-to-mode-sets" class="btn-back btn-secondary"><i data-lucide="arrow-left" aria-hidden="true"></i>Quay lại</button>
                 </div>
-                <h2>Chọn đề ôn tập</h2>
+                <h1>Chọn đề ôn tập</h1>
                 <div class="sets-toolbar">
                     <label class="checkbox-label shuffle-checkbox-label">
                         <input type="checkbox" id="checkbox-shuffle-set">
@@ -86,26 +192,29 @@
         <!-- Màn cấu hình thời gian -->
         <div id="screen-time-config" class="screen hidden">
             <div class="container">
-                <h2>Cấu hình bài thi</h2>
+                <p class="eyebrow">Sẵn sàng bắt đầu</p>
+                <h1>Thiết lập bài làm</h1>
                 <p id="time-info"></p>
 
                 <div class="config-section">
-                    <div class="config-section-title">⏱ Thời gian</div>
+                    <h2 class="config-section-title"><i data-lucide="clock-3" aria-hidden="true"></i>Thời gian</h2>
+                    <label class="field-label" for="quiz-minutes">Số phút</label><input type="number" id="quiz-minutes" min="1" max="1440" value="30" required>
                     <label class="checkbox-label">
                         <input type="checkbox" id="checkbox-unlimited-time">
                         Không giới hạn thời gian
                     </label>
                 </div>
+                <div class="config-section"><label class="checkbox-label"><input type="checkbox" id="checkbox-shuffle-answers">Xáo trộn vị trí đáp án</label></div>
 
                 <div class="config-section">
-                    <div class="config-section-title">📋 Chế độ hiển thị đáp án</div>
-                    <div class="answer-mode-group">
+                    <h2 class="config-section-title" id="answer-mode-heading">Cách làm bài</h2>
+                    <div class="answer-mode-group" role="radiogroup" aria-labelledby="answer-mode-heading">
                         <label class="answer-mode-option" id="label-mode-instant">
                             <input type="radio" name="answer-mode" id="radio-mode-instant" value="instant" checked>
                             <div class="answer-mode-card">
-                                <div class="answer-mode-icon">✅</div>
+                                <div class="answer-mode-icon"><i data-lucide="circle-check" aria-hidden="true"></i></div>
                                 <div class="answer-mode-info">
-                                    <div class="answer-mode-name">Hiện đáp án ngay</div>
+                                    <div class="answer-mode-name">Luyện tập</div>
                                     <div class="answer-mode-desc">Sau mỗi câu trả lời sẽ hiện đúng/sai luôn</div>
                                 </div>
                             </div>
@@ -113,7 +222,7 @@
                         <label class="answer-mode-option" id="label-mode-exam">
                             <input type="radio" name="answer-mode" id="radio-mode-exam" value="exam">
                             <div class="answer-mode-card">
-                                <div class="answer-mode-icon">📝</div>
+                                <div class="answer-mode-icon"><i data-lucide="notebook-pen" aria-hidden="true"></i></div>
                                 <div class="answer-mode-info">
                                     <div class="answer-mode-name">Chế độ thi</div>
                                     <div class="answer-mode-desc">Ẩn đáp án, chỉ hiện kết quả sau khi nộp bài</div>
@@ -123,8 +232,8 @@
                     </div>
                 </div>
 
-                <div style="margin-top: 24px; display: flex; gap: 12px;">
-                    <button id="btn-start-quiz" class="btn-primary btn-large">Bắt đầu</button>
+                <div class="action-row config-actions">
+                    <button id="btn-start-quiz" class="btn-primary btn-large"><i data-lucide="play" aria-hidden="true"></i>Bắt đầu làm bài</button>
                     <button id="btn-cancel-quiz" class="btn-secondary">Huỷ</button>
                 </div>
             </div>
@@ -134,28 +243,43 @@
         <div id="screen-quiz" class="screen hidden">
             <div class="quiz-header">
                 <div class="quiz-info">
-                    <span id="quiz-subject-name"></span>
+                    <span id="quiz-subject-name" role="heading" aria-level="1"></span>
                     <span id="quiz-mode-name"></span>
                 </div>
-                <div id="timer-display"></div>
+                <div class="quiz-header-actions"><span class="timer-wrap"><i data-lucide="clock-3" aria-hidden="true"></i><span id="timer-display" role="timer" aria-label="Thời gian còn lại"></span></span><button id="btn-save-exit" class="btn-secondary" title="Lưu bài và về môn học. Thời gian làm bài vẫn tiếp tục."><i data-lucide="log-out" aria-hidden="true"></i><span>Lưu và thoát</span></button></div>
             </div>
-            <div class="container">
-                <div id="question-navigation"></div>
+            <div class="container quiz-layout">
+                <aside class="quiz-sidebar">
+                    <details id="question-map" open>
+                        <summary><span>Bảng câu hỏi</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+                        <div class="question-map-body">
+                            <p id="answered-summary" class="muted" aria-live="polite"></p>
+                            <progress id="quiz-progress" value="0" max="1" aria-label="Tiến độ trả lời"></progress>
+                            <div id="question-navigation" role="navigation" aria-label="Chuyển đến câu hỏi"></div>
+                            <div class="nav-legend"><span><b class="legend-dot answered"></b>Đã trả lời</span><span><b class="legend-dot"></b>Chưa trả lời</span></div>
+                            <button id="btn-next-unanswered" class="btn-secondary"><i data-lucide="corner-down-right" aria-hidden="true"></i>Câu chưa trả lời</button>
+                        </div>
+                    </details>
+                </aside>
+                <div class="quiz-main">
                 <div id="question-container">
                     <div class="question-header-bar">
-                        <span class="exam-mode-indicator hidden" id="exam-mode-indicator">📝 Chế độ thi</span>
+                        <span class="exam-mode-indicator hidden" id="exam-mode-indicator">Chế độ thi</span>
                         <span class="question-progress-badge" id="question-progress-badge"></span>
+                        <button id="btn-bookmark" class="btn-secondary btn-icon" aria-label="Đánh dấu câu hỏi" title="Đánh dấu câu hỏi" aria-pressed="false"><i data-lucide="bookmark" aria-hidden="true"></i></button>
                     </div>
                     <div id="question-text"></div>
                     <div id="question-options"></div>
-                    <button id="btn-hint" class="btn-secondary">Gợi ý</button>
+                    <p id="answer-feedback" class="answer-feedback hidden" role="status" tabindex="-1"></p>
+                    <button id="btn-hint" class="btn-secondary"><i data-lucide="lightbulb" aria-hidden="true"></i>Gợi ý</button>
                     <div id="hint-text" class="hidden"></div>
                     <div id="explanation-text" class="hidden"></div>
                 </div>
                 <div class="quiz-controls">
-                    <button id="btn-prev" class="btn-secondary">← Câu trước</button>
-                    <button id="btn-next" class="btn-secondary">Câu sau →</button>
-                    <button id="btn-submit" class="btn-primary">Nộp bài</button>
+                    <button id="btn-prev" class="btn-secondary"><i data-lucide="arrow-left" aria-hidden="true"></i><span>Câu trước</span></button>
+                    <button id="btn-next" class="btn-secondary"><span>Câu sau</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+                    <button id="btn-submit" class="btn-primary"><i data-lucide="send" aria-hidden="true"></i>Nộp bài</button>
+                </div>
                 </div>
             </div>
         </div>
@@ -165,6 +289,10 @@
             <div class="container">
                 <h1>Kết quả</h1>
                 <div id="result-summary"></div>
+                <div class="action-row result-actions">
+                    <button id="btn-redo-wrong" class="btn-primary"><i data-lucide="rotate-ccw" aria-hidden="true"></i>Làm lại câu sai</button>
+                    <button id="btn-back-to-mode-result" class="btn-secondary">Về màn hình chính</button>
+                </div>
                 <div class="result-controls">
                     <label class="checkbox-label">
                         <input type="checkbox" id="checkbox-filter-wrong">
@@ -172,24 +300,21 @@
                     </label>
                 </div>
                 <div id="result-details"></div>
-                <div style="margin-top: 20px">
-                    <button id="btn-redo-wrong" class="btn-primary">Làm lại câu sai</button>
-                    <button id="btn-back-to-mode-result" class="btn-secondary">Về màn hình chính</button>
-                </div>
             </div>
         </div>
 
         <!-- Màn lịch sử -->
         <div id="screen-history" class="screen hidden">
             <div class="container">
-                <button id="btn-back-from-history" class="btn-secondary">← Quay lại</button>
+                <button id="btn-back-from-history" class="btn-back btn-secondary"><i data-lucide="arrow-left" aria-hidden="true"></i>Quay lại</button>
                 <h1>Lịch sử làm bài</h1>
                 <div class="history-controls">
-                    <button id="btn-export-history" class="btn-secondary">Xuất lịch sử</button>
-                    <button id="btn-import-history" class="btn-secondary">Nhập lịch sử</button>
+                    <button id="btn-export-history" class="btn-secondary"><i data-lucide="download" aria-hidden="true"></i>Xuất lịch sử</button>
+                    <button id="btn-import-history" class="btn-secondary"><i data-lucide="upload" aria-hidden="true"></i>Nhập lịch sử</button>
                     <input type="file" id="file-import-history" accept=".json" class="hidden">
-                    <button id="btn-clear-history" class="btn-danger">Xoá toàn bộ</button>
+                    <button id="btn-clear-history" class="btn-danger"><i data-lucide="trash-2" aria-hidden="true"></i>Xoá toàn bộ</button>
                 </div>
+                <div id="history-overview" class="overview-strip" aria-label="Thống kê lịch sử"></div>
                 <div id="history-list"></div>
             </div>
         </div>
@@ -197,15 +322,16 @@
         <!-- Màn xem chi tiết lịch sử -->
         <div id="screen-history-detail" class="screen hidden">
             <div class="container">
-                <button id="btn-back-to-history" class="btn-secondary">← Quay lại</button>
-                <h2>Chi tiết bài làm</h2>
+                <button id="btn-back-to-history" class="btn-back btn-secondary"><i data-lucide="arrow-left" aria-hidden="true"></i>Quay lại</button>
+                <h1>Chi tiết bài làm</h1>
+                <div class="history-controls"><button id="btn-delete-history-item" class="btn-danger"><i data-lucide="trash-2" aria-hidden="true"></i>Xoá bài làm này</button></div>
                 <div id="history-detail-summary"></div>
                 <div id="history-detail-questions"></div>
-                <button id="btn-delete-history-item" class="btn-danger">Xoá bài làm này</button>
             </div>
         </div>
-    </div>
+    </main>
 
+    <script src="js/vendor/lucide.min.js"></script>
     <script type="module" src="js/app.js"></script>
 </body>
 </html>

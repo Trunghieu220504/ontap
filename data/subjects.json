@@ -8,5 +8,10 @@
     "id": "qlda",
     "name": "Quản lý dự án phần mềm",
     "dataFile": "data/qlda.json"
+  },
+  {
+    "id": "khqlqt",
+    "name": "Khoa học quản lý và quản trị",
+    "dataFile": "data/khqlqt.json"
   }
 ]

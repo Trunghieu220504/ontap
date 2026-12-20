@@ -1,6 +1,7 @@
 // Quản lý lịch sử làm bài
 
 import * as storage from './storage.js';
+import { escapeHtml } from './study.js';
 
 export function renderHistoryList(container, onViewDetail) {
   const history = storage.getHistory();
@@ -14,29 +15,29 @@ export function renderHistoryList(container, onViewDetail) {
     return;
   }
 
-  container.innerHTML = history.map(record => `
-    <div class="card history-item" data-id="${record.id}">
+  container.innerHTML = history.map((record, index) => `
+    <button class="card history-item" data-index="${index}">
       <div class="history-info">
-        <h4>${record.subjectName}</h4>
+        <h4>${escapeHtml(record.subjectName)}</h4>
         <p>
-          ${formatDate(record.timestamp)} • ${record.mode} •
-          ${record.questionCount} câu • ${formatDuration(record.duration)}
+          ${formatDate(record.timestamp)} • ${escapeHtml(record.mode)} •
+          ${escapeHtml(record.questionCount)} câu • ${formatDuration(record.duration)}
         </p>
       </div>
       <div class="history-stats">
-        <div class="history-score">${record.score}</div>
+        <div class="history-score">${escapeHtml(record.score)}<small> / 10</small></div>
         <div style="font-size: 0.875rem; color: var(--text-light);">
-          ${record.correct} đúng / ${record.incorrect} sai / ${record.skipped} bỏ
+          ${escapeHtml(record.correct)} đúng / ${escapeHtml(record.incorrect)} sai / ${escapeHtml(record.skipped)} bỏ
         </div>
       </div>
-    </div>
+    </button>
   `).join('');
 
   container.querySelectorAll('.history-item').forEach(item => {
     item.addEventListener('click', () => {
-      const id = item.dataset.id;
-      const record = history.find(h => h.id === id);
-      if (record) onViewDetail(record);
+      const index = Number(item.dataset.index);
+      const record = history[index];
+      if (record) onViewDetail(record, index);
     });
   });
 }
