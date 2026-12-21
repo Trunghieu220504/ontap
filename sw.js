@@ -1,4 +1,4 @@
-const CACHE = 'ontracnghiem-v2';
+const CACHE = 'ontracnghiem-v3';
 const ASSETS = [
     './', './index.html', './css/style.css', './js/app.js', './js/study.js',
     './js/study-ui.js', './js/quiz.js', './js/storage.js', './js/timer.js',
@@ -8,7 +8,9 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', event => {
-    event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+    event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(
+        ASSETS.map(asset => new Request(asset, { cache: 'reload' }))
+    )).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
@@ -22,7 +24,7 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
         const cache = await caches.open(CACHE);
         try {
-            const response = await fetch(request);
+            const response = await fetch(request, { cache: 'no-cache' });
             if (response.ok) await cache.put(request, response.clone());
             return response;
         } catch {
