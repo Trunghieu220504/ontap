@@ -1,6 +1,7 @@
 server.log
 _raw_csdl.md
-tools/
+tools/*
+!tools/import-ai.mjs
 .DS_Store
 Thumbs.db
 output/

@@ -331,6 +331,23 @@
         </div>
     </main>
 
+    <dialog id="subject-password-dialog" aria-labelledby="subject-password-title" aria-describedby="subject-password-name">
+        <form id="subject-password-form">
+            <h2 id="subject-password-title">Mở bộ câu hỏi</h2>
+            <p id="subject-password-name" class="muted"></p>
+            <label class="field-label" for="subject-password">Mật khẩu</label>
+            <div class="password-input-row">
+                <input id="subject-password" type="password" autocomplete="current-password" required aria-describedby="subject-password-error" autofocus>
+                <button id="subject-password-toggle" class="btn-secondary btn-icon" type="button" aria-label="Hiện mật khẩu" title="Hiện mật khẩu" aria-pressed="false"><i data-lucide="eye" aria-hidden="true"></i></button>
+            </div>
+            <p id="subject-password-error" role="alert"></p>
+            <div class="action-row">
+                <button id="subject-password-submit" class="btn-primary" type="submit">Mở bộ câu hỏi</button>
+                <button id="subject-password-cancel" class="btn-secondary" type="button">Hủy</button>
+            </div>
+        </form>
+    </dialog>
+
     <script src="js/vendor/lucide.min.js"></script>
     <script type="module" src="js/app.js"></script>
 </body>

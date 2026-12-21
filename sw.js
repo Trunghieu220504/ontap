@@ -1,10 +1,10 @@
-const CACHE = 'ontracnghiem-v1';
+const CACHE = 'ontracnghiem-v2';
 const ASSETS = [
     './', './index.html', './css/style.css', './js/app.js', './js/study.js',
     './js/study-ui.js', './js/quiz.js', './js/storage.js', './js/timer.js',
-    './js/history.js', './js/vendor/lucide.min.js', './manifest.webmanifest',
+    './js/history.js', './js/subject-access.js', './js/vendor/lucide.min.js', './manifest.webmanifest',
     './icons/icon-192.png', './icons/icon-512.png', './data/subjects.json',
-    './data/csdl.json', './data/qlda.json', './data/khqlqt.json'
+    './data/csdl.json', './data/qlda.json', './data/khqlqt.json', './data/ai.encrypted.json'
 ];
 
 self.addEventListener('install', event => {

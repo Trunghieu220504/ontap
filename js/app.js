@@ -6,6 +6,7 @@ import { calculateDuration } from './timer.js';
 import * as history from './history.js';
 import { escapeHtml, normalizeImport, optionOrder, questionGroups } from './study.js';
 import { setupStudyTools } from './study-ui.js';
+import { unlockSubject } from './subject-access.js';
 
 let subjects = [];
 let currentSubject = null;
@@ -33,10 +34,11 @@ async function init() {
     try {
         subjects = await storage.loadSubjects();
         await Promise.all(subjects.map(async subject => {
+            if (subject.protected) return;
             subjectData.set(subject.id, await storage.loadSubjectData(subject.dataFile));
         }));
         for (const data of storage.getImportedSubjects()) {
-            if (!subjectData.has(data.id)) {
+            if (!subjects.some(subject => subject.id === data.id)) {
                 subjectData.set(data.id, data);
                 subjects.push({ id: data.id, name: data.name });
             }
@@ -59,20 +61,20 @@ function renderSubjects() {
     list.innerHTML = subjects.map(subject => {
         const progress = getSubjectProgress(subject.id);
         const data = subjectData.get(subject.id);
-        const total = data.questions.length;
+        const total = data?.questions.length ?? subject.questionCount;
         const reviewed = progress?.total || 0;
         const percent = Math.round(reviewed / total * 100);
         const wrong = storage.getWrongAnswers(subject.id).length;
         return `
             <button class="subject-card" data-subject-id="${subject.id}">
                 <span class="subject-card-top"><span class="subject-icon"><i data-lucide="${subject.id === 'csdl' ? 'database' : subject.id === 'qlda' ? 'folder-kanban' : 'book-open'}" aria-hidden="true"></i></span><span class="subject-code">${escapeHtml(subject.id.toUpperCase())}</span></span>
-                <span><span class="subject-name">${escapeHtml(subject.name)}</span><span class="subject-meta" style="display:block">${total} câu hỏi · ${data.chapters?.length || 0} chương</span></span>
+                <span><span class="subject-name">${escapeHtml(subject.name)}</span><span class="subject-meta" style="display:block">${total} câu hỏi · ${data?.chapters?.length ?? subject.chapterCount ?? 0} chương${subject.protected ? ' · Có mật khẩu' : ''}</span></span>
                 <span class="subject-progress"><span class="progress-label"><span>Đã ôn ${reviewed}/${total} câu</span><span>${percent}%</span></span><progress value="${reviewed}" max="${total}" aria-label="Tiến độ ôn ${escapeHtml(subject.name)}"></progress></span>
-                <span class="subject-card-footer"><span>${wrong ? `${wrong} câu cần ôn lại` : (reviewed ? `${progress.percent}% đúng trong câu đã ôn` : 'Chưa bắt đầu')}</span><span class="subject-cta">Ôn tập<i data-lucide="arrow-up-right" aria-hidden="true"></i></span></span>
+                <span class="subject-card-footer"><span>${wrong ? `${wrong} câu cần ôn lại` : (reviewed ? `${progress.percent}% đúng trong câu đã ôn` : 'Chưa bắt đầu')}</span><span class="subject-cta">Ôn tập<i data-lucide="${subject.protected && !data ? 'lock-keyhole' : 'arrow-up-right'}" aria-hidden="true"></i></span></span>
             </button>
         `;
     }).join('');
-    const totalQuestions = [...subjectData.values()].reduce((sum, data) => sum + data.questions.length, 0);
+    const totalQuestions = subjects.reduce((sum, subject) => sum + (subjectData.get(subject.id)?.questions.length ?? subject.questionCount), 0);
     const reviewed = subjects.reduce((sum, subject) => sum + (getSubjectProgress(subject.id)?.total || 0), 0);
     document.getElementById('subjects-count').textContent = `${subjects.length} môn`;
     document.getElementById('study-overview').innerHTML = stat('Ngân hàng câu hỏi', totalQuestions) + stat('Câu đã ôn', `${reviewed} <small>/ ${totalQuestions} câu</small>`) + stat('Bài đã hoàn thành', storage.getHistory().length);
@@ -99,11 +101,20 @@ function getSubjectProgress(subjectId) {
     };
 }
 
+async function getSubjectData(subject) {
+    if (subjectData.has(subject.id)) return subjectData.get(subject.id);
+    const data = await unlockSubject(subject);
+    if (data) subjectData.set(subject.id, data);
+    return data;
+}
+
 // Chọn môn
 async function selectSubject(subjectId) {
     try {
         const subject = subjects.find(s => s.id === subjectId);
-        currentSubject = subjectData.get(subject.id) || await storage.loadSubjectData(subject.dataFile);
+        const data = await getSubjectData(subject);
+        if (!data) return;
+        currentSubject = data;
         storage.saveLastSubject(subjectId);
         renderModeScreen();
         showScreen('screen-mode');
@@ -636,7 +647,9 @@ function redoWrongFromResult() {
 async function resumeSession(session) {
     try {
         const subject = subjects.find(s => s.id === session.subjectId);
-        currentSubject = subjectData.get(subject.id) || await storage.loadSubjectData(subject.dataFile);
+        const data = await getSubjectData(subject);
+        if (!data) return;
+        currentSubject = data;
 
         const questions = session.questions
             .map(id => currentSubject.questions.find(q => q.id === id))
@@ -695,7 +708,8 @@ function viewHistoryDetail(record, index) {
     }
 
     // Load subject data và render
-    Promise.resolve(subjectData.get(subject.id) || storage.loadSubjectData(subject.dataFile)).then(subjectData => {
+    getSubjectData(subject).then(subjectData => {
+        if (!subjectData) return;
         const questions = record.questions.map(q => {
             const question = subjectData.questions.find(sq => sq.id === q.id);
             return question ? { ...question, ...q } : null;
@@ -825,7 +839,7 @@ function setupEventHandlers() {
         const status = document.getElementById('import-subject-status');
         try {
             const data = normalizeImport(JSON.parse(await file.text()));
-            if (subjectData.has(data.id) || subjects.some(subject => subject.name === data.name)) throw new Error('Môn học này đã tồn tại.');
+            if (subjects.some(subject => subject.id === data.id || subject.name === data.name)) throw new Error('Môn học này đã tồn tại.');
             storage.saveImportedSubject(data);
             subjectData.set(data.id, data);
             subjects.push({ id: data.id, name: data.name });

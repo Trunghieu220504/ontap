@@ -262,6 +262,17 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); widt
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
 
+/* Protected subject dialog */
+#subject-password-dialog { width: min(420px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 24px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); }
+#subject-password-dialog::backdrop { background: rgb(0 0 0 / 45%); }
+#subject-password-title { font-size: 20px; margin-bottom: 8px; }
+#subject-password-name { overflow-wrap: anywhere; }
+.password-input-row { display: flex; align-items: center; gap: 8px; }
+#subject-password { min-width: 0; width: 100%; min-height: 44px; padding: 10px 12px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; }
+#subject-password[aria-invalid="true"] { border-color: var(--incorrect); }
+#subject-password-error { min-height: 24px; margin: 8px 0 16px; color: var(--incorrect); font-size: 14px; }
+#subject-password-dialog .action-row { flex-wrap: wrap; }
+
 /* Study tools */
 .header-inner { gap: 12px; }
 .brand { margin-right: auto; }
