@@ -1,4 +1,4 @@
-const CACHE = 'ontracnghiem-v3';
+const CACHE = 'ontracnghiem-v4';
 const ASSETS = [
     './', './index.html', './css/style.css', './js/app.js', './js/study.js',
     './js/study-ui.js', './js/quiz.js', './js/storage.js', './js/timer.js',

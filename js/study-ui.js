@@ -9,7 +9,11 @@ export function setupStudyTools({ getSubject, showScreen, showTimeConfig, return
     let bankQuestions = [];
     let flashQuestions = [];
     let flashIndex = 0;
-    let flashRated = 0;
+    const flashRatings = new Map();
+    const flashCard = $('flash-card');
+    let flashFlipped = false;
+    let flashPointer = null;
+    let suppressFlashClick = false;
 
     function fillChapters(id) {
         const subject = getSubject();
@@ -116,12 +120,41 @@ export function setupStudyTools({ getSubject, showScreen, showTimeConfig, return
     });
     $('btn-bank-practice').addEventListener('click', () => showTimeConfig(shuffle([...bankQuestions]), 'Câu hỏi đã lọc'));
 
+    function setFlashFlipped(flipped) {
+        flashFlipped = flipped;
+        flashCard.classList.toggle('is-flipped', flipped);
+        flashCard.setAttribute('aria-pressed', String(flipped));
+        flashCard.setAttribute('aria-describedby', flipped ? 'flash-answer-text flash-explanation' : 'flash-question');
+        $('flash-front').setAttribute('aria-hidden', String(flipped));
+        $('flash-front').inert = flipped;
+        $('flash-answer').setAttribute('aria-hidden', String(!flipped));
+        $('flash-answer').inert = !flipped;
+        $('flash-forgot').disabled = !flipped;
+        $('flash-known').disabled = !flipped;
+    }
+
+    function resetFlashDrag() {
+        flashPointer = null;
+        flashCard.classList.remove('dragging');
+        flashCard.style.removeProperty('--flash-drag');
+        flashCard.style.removeProperty('--flash-tilt');
+    }
+
     function renderFlashcard() {
+        resetFlashDrag();
+        flashCard.classList.add('resetting');
+        setFlashFlipped(false);
+        // Commit the front face before enabling the next flip animation.
+        void flashCard.offsetWidth;
+        flashCard.classList.remove('resetting');
         const question = flashQuestions[flashIndex];
         $('flash-content').classList.toggle('hidden', !question);
         $('flash-empty').classList.toggle('hidden', Boolean(question));
+        $('flash-navigation').classList.toggle('hidden', !flashQuestions.length);
+        $('flash-prev').disabled = flashIndex === 0;
+        $('flash-next').disabled = !question;
         if (!question) {
-            $('flash-empty').textContent = flashQuestions.length ? `Đã xem hết ${flashQuestions.length} thẻ, tự đánh giá ${flashRated} thẻ. Chọn Trộn thẻ để học lại.` : 'Không có thẻ trong nhóm này.';
+            $('flash-empty').textContent = flashQuestions.length ? `Đã xem hết ${flashQuestions.length} thẻ, tự đánh giá ${flashRatings.size} thẻ.` : 'Không có thẻ trong nhóm này.';
             return;
         }
         $('flash-count').textContent = `Thẻ ${flashIndex + 1} / ${flashQuestions.length}`;
@@ -130,10 +163,8 @@ export function setupStudyTools({ getSubject, showScreen, showTimeConfig, return
         $('flash-question').textContent = question.text;
         $('flash-answer-text').textContent = question.options[question.answer];
         $('flash-explanation').textContent = question.explanation || '';
-        $('flash-answer').classList.add('hidden');
-        $('flash-reveal').classList.remove('hidden');
-        $('flash-forgot').classList.add('hidden');
-        $('flash-known').classList.add('hidden');
+        $('flash-front').scrollTop = 0;
+        $('flash-answer').scrollTop = 0;
     }
 
     function restartFlashcards() {
@@ -141,7 +172,7 @@ export function setupStudyTools({ getSubject, showScreen, showTimeConfig, return
         const group = $('flash-group').value;
         flashQuestions = shuffle([...(group === 'all' ? subject.questions : questionGroups(subject)[group])]);
         flashIndex = 0;
-        flashRated = 0;
+        flashRatings.clear();
         renderFlashcard();
     }
 
@@ -153,25 +184,73 @@ export function setupStudyTools({ getSubject, showScreen, showTimeConfig, return
 
     $('flash-group').addEventListener('change', restartFlashcards);
     $('flash-restart').addEventListener('click', restartFlashcards);
-    $('flash-reveal').addEventListener('click', () => {
-        $('flash-answer').classList.remove('hidden');
-        $('flash-reveal').classList.add('hidden');
-        $('flash-forgot').classList.remove('hidden');
-        $('flash-known').classList.remove('hidden');
-        $('flash-known').focus();
+    flashCard.addEventListener('click', event => {
+        const ignoreClick = suppressFlashClick && event.detail > 0;
+        suppressFlashClick = false;
+        if (ignoreClick) return;
+        setFlashFlipped(!flashFlipped);
     });
-    function advanceFlashcard(correct) {
-        if (typeof correct === 'boolean') {
-            recordReview(getSubject().id, flashQuestions[flashIndex].id, correct);
-            flashRated++;
-        }
-        flashIndex++;
+
+    function moveFlashcard(direction) {
+        const next = flashIndex + direction;
+        if (next < 0 || next > flashQuestions.length) return;
+        flashIndex = next;
         renderFlashcard();
-        if (flashIndex < flashQuestions.length) $('flash-reveal').focus({ preventScroll: true });
+        if (flashIndex < flashQuestions.length) flashCard.focus({ preventScroll: true });
+        else $('flash-empty').focus({ preventScroll: true });
+    }
+
+    flashCard.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        moveFlashcard(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    flashCard.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        suppressFlashClick = false;
+        flashPointer = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+        flashCard.setPointerCapture(event.pointerId);
+    });
+    flashCard.addEventListener('pointermove', event => {
+        if (flashPointer?.id !== event.pointerId) return;
+        const dx = event.clientX - flashPointer.x;
+        const dy = event.clientY - flashPointer.y;
+        if (Math.hypot(dx, dy) > 10) flashPointer.moved = true;
+        if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+        flashCard.classList.add('dragging');
+        const offset = Math.max(-120, Math.min(120, dx));
+        flashCard.style.setProperty('--flash-drag', `${offset}px`);
+        flashCard.style.setProperty('--flash-tilt', `${offset / 30}deg`);
+    });
+    flashCard.addEventListener('pointerup', event => {
+        if (flashPointer?.id !== event.pointerId) return;
+        const dx = event.clientX - flashPointer.x;
+        const dy = event.clientY - flashPointer.y;
+        suppressFlashClick = flashPointer.moved || Math.hypot(dx, dy) > 10;
+        const swipe = Math.abs(dx) >= Math.min(64, flashCard.clientWidth * 0.2) && Math.abs(dx) > Math.abs(dy) * 1.2;
+        resetFlashDrag();
+        if (swipe) moveFlashcard(dx < 0 ? 1 : -1);
+    });
+    for (const eventName of ['pointercancel', 'lostpointercapture']) {
+        flashCard.addEventListener(eventName, () => {
+            if (!flashPointer) return;
+            suppressFlashClick = true;
+            resetFlashDrag();
+        });
+    }
+    function advanceFlashcard(correct) {
+        const question = flashQuestions[flashIndex];
+        if (!question || !flashFlipped) return;
+        if (flashRatings.get(question.id) !== correct) {
+            recordReview(getSubject().id, question.id, correct);
+            flashRatings.set(question.id, correct);
+        }
+        moveFlashcard(1);
     }
     $('flash-known').addEventListener('click', () => advanceFlashcard(true));
     $('flash-forgot').addEventListener('click', () => advanceFlashcard(false));
-    $('flash-skip').addEventListener('click', () => advanceFlashcard());
+    $('flash-prev').addEventListener('click', () => moveFlashcard(-1));
+    $('flash-next').addEventListener('click', () => moveFlashcard(1));
     document.querySelectorAll('.back-to-study').forEach(button => button.addEventListener('click', returnToMode));
     $('btn-stats').addEventListener('click', showStatistics);
     $('btn-bank').addEventListener('click', showBank);

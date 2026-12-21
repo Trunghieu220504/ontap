@@ -142,10 +142,19 @@
                 <div id="flash-content" class="flash-content">
                     <p id="flash-count" class="muted" role="status"></p>
                     <progress id="flash-progress" max="1" value="0" aria-label="Tiến độ flashcard"></progress>
-                    <div id="flash-card" class="flash-card"><p id="flash-question"></p><div id="flash-answer" class="hidden"><h2>Đáp án</h2><p id="flash-answer-text"></p><p id="flash-explanation" class="muted"></p></div></div>
-                    <div class="action-row flash-actions"><button id="flash-reveal" class="btn-primary">Hiện đáp án</button><button id="flash-forgot" class="btn-secondary hidden">Chưa nhớ</button><button id="flash-known" class="btn-primary hidden">Đã nhớ</button><button id="flash-skip" class="btn-secondary">Bỏ qua<i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+                    <button id="flash-card" class="flash-card" type="button" aria-label="Lật thẻ" aria-pressed="false" aria-describedby="flash-question">
+                        <span class="flash-card-inner">
+                            <span id="flash-front" class="flash-face"><span id="flash-question"></span></span>
+                            <span id="flash-answer" class="flash-face flash-back" aria-hidden="true" inert><span class="flash-answer-label">Đáp án</span><span id="flash-answer-text"></span><span id="flash-explanation" class="muted"></span></span>
+                        </span>
+                    </button>
+                    <div class="action-row flash-actions"><button id="flash-forgot" class="btn-secondary" disabled>Chưa nhớ</button><button id="flash-known" class="btn-primary" disabled>Đã nhớ</button></div>
                 </div>
-                <div id="flash-empty" class="empty-state hidden" role="status"></div>
+                <div id="flash-empty" class="empty-state hidden" role="status" tabindex="-1"></div>
+                <div id="flash-navigation" class="flash-navigation">
+                    <button id="flash-prev" class="btn-secondary btn-icon" type="button" aria-label="Thẻ trước" title="Thẻ trước"><i data-lucide="arrow-left" aria-hidden="true"></i></button>
+                    <button id="flash-next" class="btn-secondary btn-icon" type="button" aria-label="Thẻ tiếp theo" title="Thẻ tiếp theo"><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+                </div>
             </div>
         </section>
 
