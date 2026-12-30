@@ -21,5 +21,12 @@
     "protected": true,
     "questionCount": 600,
     "chapterCount": 4
+  },
+  {
+    "id": "maychu",
+    "name": "Phát triển ứng dụng phía máy chủ nâng cao – Ôn cuối kỳ 250 câu",
+    "dataFile": "data/maychu.json",
+    "questionCount": 250,
+    "chapterCount": 11
   }
 ]
