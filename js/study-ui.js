@@ -1,5 +1,5 @@
 import * as storage from './storage.js';
-import { escapeHtml, normalizeSearch, questionGroups, recordReview, shuffle } from './study.js';
+import { escapeHtml, formatQuestionMarkup, normalizeSearch, questionGroups, recordReview, shuffle } from './study.js';
 
 const $ = id => document.getElementById(id);
 const PAGE_SIZE = 20;
@@ -160,7 +160,7 @@ export function setupStudyTools({ getSubject, showScreen, showTimeConfig, return
         $('flash-count').textContent = `Thẻ ${flashIndex + 1} / ${flashQuestions.length}`;
         $('flash-progress').max = flashQuestions.length;
         $('flash-progress').value = flashIndex;
-        $('flash-question').textContent = question.text;
+        $('flash-question').innerHTML = formatQuestionMarkup(question.text);
         $('flash-answer-text').textContent = question.options[question.answer];
         $('flash-explanation').textContent = question.explanation || '';
         $('flash-front').scrollTop = 0;
@@ -206,17 +206,21 @@ export function setupStudyTools({ getSubject, showScreen, showTimeConfig, return
         moveFlashcard(event.key === 'ArrowLeft' ? -1 : 1);
     });
     flashCard.addEventListener('pointerdown', event => {
-        if (!event.isPrimary || event.button !== 0) return;
+        if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
         suppressFlashClick = false;
-        flashPointer = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+        flashPointer = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, axis: null };
         flashCard.setPointerCapture(event.pointerId);
     });
     flashCard.addEventListener('pointermove', event => {
         if (flashPointer?.id !== event.pointerId) return;
         const dx = event.clientX - flashPointer.x;
         const dy = event.clientY - flashPointer.y;
-        if (Math.hypot(dx, dy) > 10) flashPointer.moved = true;
-        if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+        if (!flashPointer.axis && Math.hypot(dx, dy) > 8) {
+            flashPointer.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        }
+        if (flashPointer.axis !== 'x') return;
+        event.preventDefault();
+        flashPointer.moved = true;
         flashCard.classList.add('dragging');
         const offset = Math.max(-120, Math.min(120, dx));
         flashCard.style.setProperty('--flash-drag', `${offset}px`);
@@ -227,9 +231,10 @@ export function setupStudyTools({ getSubject, showScreen, showTimeConfig, return
         const dx = event.clientX - flashPointer.x;
         const dy = event.clientY - flashPointer.y;
         suppressFlashClick = flashPointer.moved || Math.hypot(dx, dy) > 10;
+        const horizontalSwipe = flashPointer.axis === 'x';
         const swipe = Math.abs(dx) >= Math.min(64, flashCard.clientWidth * 0.2) && Math.abs(dx) > Math.abs(dy) * 1.2;
         resetFlashDrag();
-        if (swipe) moveFlashcard(dx < 0 ? 1 : -1);
+        if (horizontalSwipe && swipe) moveFlashcard(dx < 0 ? 1 : -1);
     });
     for (const eventName of ['pointercancel', 'lostpointercapture']) {
         flashCard.addEventListener(eventName, () => {

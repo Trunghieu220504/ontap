@@ -4,7 +4,7 @@ import * as storage from './storage.js';
 import { Quiz } from './quiz.js';
 import { calculateDuration } from './timer.js';
 import * as history from './history.js';
-import { escapeHtml, normalizeImport, optionOrder, questionGroups } from './study.js';
+import { escapeHtml, formatQuestionMarkup, normalizeImport, optionOrder, questionGroups } from './study.js';
 import { setupStudyTools } from './study-ui.js';
 import { unlockSubject } from './subject-access.js';
 
@@ -432,7 +432,7 @@ function renderCurrentQuestion() {
     const cleanText = question.text.replace(/^câu\s*\d+\s*[:.]\s*/i, '');
 
     document.getElementById('question-text').innerHTML = `
-        <span class="question-number">Câu ${qNum}:</span> <span class="question-content">${escapeHtml(cleanText)}</span>
+        <span class="question-number">Câu ${qNum}:</span> ${formatQuestionMarkup(cleanText)}
     `;
 
     const progressBadge = document.getElementById('question-progress-badge');

@@ -9,6 +9,21 @@ export function escapeHtml(value) {
     })[char]);
 }
 
+function isCodeLine(line) {
+    return /(?:[{};]|=>|^\s*(?:\/\/|#|(?:public|private|protected|class|interface|function|const|let|var|if|for|foreach|return|SELECT|FROM|ARG|ENV|docker|git)\b|\d+\.\s)|\b(?:int|decimal|string|bool|void)\s+\w+\s*\()/i.test(line);
+}
+
+export function formatQuestionMarkup(value) {
+    const text = String(value ?? '').replace(/\r\n?/g, '\n').trim();
+    const lines = text.split('\n');
+    const codeStart = lines.findIndex((line, index) => index > 0 && isCodeLine(line));
+    if (codeStart === -1) return `<span class="question-content">${escapeHtml(text)}</span>`;
+
+    const intro = lines.slice(0, codeStart).join('\n').trim();
+    const code = lines.slice(codeStart).join('\n').trim();
+    return `${intro ? `<span class="question-content question-intro">${escapeHtml(intro)}</span>` : ''}<pre class="question-code"><code>${escapeHtml(code)}</code></pre>`;
+}
+
 export function shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
