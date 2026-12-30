@@ -4,53 +4,53 @@
     "chapters":  [
                      {
                          "id":  1,
-                         "name":  "Buổi 10"
-                     },
-                     {
-                         "id":  2,
                          "name":  "Buổi 02"
                      },
                      {
-                         "id":  3,
-                         "name":  "Buổi 08"
-                     },
-                     {
-                         "id":  4,
-                         "name":  "Buổi 11"
-                     },
-                     {
-                         "id":  5,
+                         "id":  2,
                          "name":  "Buổi 03"
                      },
                      {
-                         "id":  6,
-                         "name":  "Buổi 12"
+                         "id":  3,
+                         "name":  "Buổi 04"
                      },
                      {
-                         "id":  7,
-                         "name":  "Buổi 06"
-                     },
-                     {
-                         "id":  8,
+                         "id":  4,
                          "name":  "Buổi 05"
                      },
                      {
-                         "id":  9,
+                         "id":  5,
+                         "name":  "Buổi 06"
+                     },
+                     {
+                         "id":  6,
                          "name":  "Buổi 07"
                      },
                      {
-                         "id":  10,
+                         "id":  7,
+                         "name":  "Buổi 08"
+                     },
+                     {
+                         "id":  8,
                          "name":  "Buổi 09"
                      },
                      {
+                         "id":  9,
+                         "name":  "Buổi 10"
+                     },
+                     {
+                         "id":  10,
+                         "name":  "Buổi 11"
+                     },
+                     {
                          "id":  11,
-                         "name":  "Buổi 04"
+                         "name":  "Buổi 12"
                      }
                  ],
     "questions":  [
                       {
                           "id":  "maychu-001",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Bản prod-42 thêm cột phone NOT NULL không có mặc định. Jenkins chỉ triển khai lại image prod-41. Điều gì có thể xảy ra?",
                           "options":  [
                                           "Code và CSDL cùng về bản 41",
@@ -66,7 +66,7 @@
                       },
                       {
                           "id":  "maychu-002",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "C# 12. Tổng lương bằng bao nhiêu?\ninterface IEmployee { decimal Salary(); }\nclass Staff(decimal b):IEmployee { public decimal Salary()=\u003eb; }\nclass Manager(decimal b):IEmployee { public decimal Salary()=\u003eb*1.5m+500; }\nclass Intern(decimal b):IEmployee { public decimal Salary()=\u003eb/2; }\n// Trong Main\nIEmployee[] list={new Staff(1000),new Manager(2000),new Intern(800)};\ndecimal t=0;\nforeach(var e in list) t+=e.Salary();\nConsole.WriteLine(t);",
                           "options":  [
                                           "5300.0",
@@ -82,7 +82,7 @@
                       },
                       {
                           "id":  "maychu-003",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Khách 203.0.113.9 gọi trực tiếp NGINX 10.0.0.5. NGINX dùng IP này nối backend và đặt proxy_set_header X-Real-IP $remote_addr; Backend đọc IP đầu bên kia của TCP và X-Real-IP lần lượt được gì?",
                           "options":  [
                                           "10.0.0.5 và 10.0.0.5",
@@ -98,7 +98,7 @@
                       },
                       {
                           "id":  "maychu-004",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Nhóm yêu cầu mọi tính năng qua phát triển, kiểm thử gần thực tế rồi mới phát hành từ main. Chọn luồng merge.",
                           "options":  [
                                           "feature → staging → dev → main",
@@ -114,7 +114,7 @@
                       },
                       {
                           "id":  "maychu-005",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Hai kho mới đều có Exists kiểm tra mã đã lưu, Add thêm mã và Count đếm phần tử. MemoryRepo dùng HashSet, LineRepo dùng List. Hàm trả gì lần lượt với hai kho?\nint Run(IOrderRepository repo) {\n  foreach(var id in new[]{\"A\",\"B\",\"A\",\"C\",\"B\"}) {\n    if(repo.Exists(id)) continue;\n    repo.Add(id);\n  }\n  return repo.Count();\n}",
                           "options":  [
                                           "5 5",
@@ -130,7 +130,7 @@
                       },
                       {
                           "id":  "maychu-006",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Đặt hàng gồm ① kiểm tra tồn trước xác nhận ② báo phí vận chuyển ngay ③ gửi email sau khi đặt ④ cập nhật thống kê mã giảm giá sau đặt ⑤ kiểm tra token trước khi nhận đơn. Cần chờ kết quả bao nhiêu bước?",
                           "options":  [
                                           "1",
@@ -146,7 +146,7 @@
                       },
                       {
                           "id":  "maychu-007",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Xét 5 lớp nghiệp vụ. MySqlDb, SmtpMailer, SqlOrderRepository là cài đặt cụ thể. Bao nhiêu lớp tự gắn với chi tiết triển khai, trái DIP?\n1. MySqlDb db = new MySqlDb();\n2. B(IDb db) { this.db=db; }\n3. void Run() { new SmtpMailer().Send(\"hi\"); }\n4. D(ILogger log) { this.log=log; }\n5. IOrderRepository repo = new SqlOrderRepository();",
                           "options":  [
                                           "2",
@@ -162,7 +162,7 @@
                       },
                       {
                           "id":  "maychu-008",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Image nền không đặt VERSION. Ứng dụng đọc biến nào?\nARG VERSION=1\nENV APP_ENV=dev\n# Terminal\ndocker build --build-arg VERSION=2 -t shop .\ndocker run -e APP_ENV=prod shop",
                           "options":  [
                                           "VERSION=1, APP_ENV=dev",
@@ -178,7 +178,7 @@
                       },
                       {
                           "id":  "maychu-009",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Số lần tạo Svc là bao nhiêu?\nclass Svc { public static int N=0; public Svc(){N++;} }\n// Trong Program\nstatic Svc? singleton;\nstatic void Request(int times){\n  Svc? scoped=null;\n  for(int i=0;i\u003ctimes;i++){\n    singleton ??= new Svc();\n    scoped ??= new Svc();\n    var transient=new Svc();\n  }\n}\n// Trong Main\nRequest(3); Request(2); Console.WriteLine(Svc.N);",
                           "options":  [
                                           "10",
@@ -194,7 +194,7 @@
                       },
                       {
                           "id":  "maychu-010",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Chrome trên Windows, NGINX trong WSL. Muốn ánh xạ myapp.local tới 127.0.0.1 bằng hosts cho Chrome, sửa tệp nào?",
                           "options":  [
                                           "C:\\Windows\\System32\\drivers\\etc\\hosts",
@@ -210,7 +210,7 @@
                       },
                       {
                           "id":  "maychu-011",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "C# in gì?\nclass Counter { public static int Created=0; public int Id=++Created; }\n// Trong Main\nCounter singleton=new Counter();\nFunc\u003cCounter\u003e transient=()=\u003enew Counter();\nCounter a=singleton, b=singleton;\nCounter c=transient(), d=transient();\nConsole.WriteLine($\"{a.Id} {b.Id} {c.Id} {d.Id} {Counter.Created}\");",
                           "options":  [
                                           "1 1 2 3 3",
@@ -226,7 +226,7 @@
                       },
                       {
                           "id":  "maychu-012",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Bus chạy từng hàm theo thứ tự đăng ký. C# in gì?\nint stock=10;\nvar log=new List\u003cstring\u003e();\nvar handlers=new List\u003cAction\u003cint\u003e\u003e();\nhandlers.Add(q=\u003e{ stock-=q; log.Add(\"I\"); });\nhandlers.Add(q=\u003elog.Add(\"N\"));\nhandlers.Add(q=\u003elog.Add(\"P\"));\nvoid Publish(int qty){ foreach(var h in handlers) h(qty); }\nPublish(3); Publish(4);\nConsole.WriteLine(stock+\" \"+string.Join(\"\",log));",
                           "options":  [
                                           "7 INP",
@@ -242,7 +242,7 @@
                       },
                       {
                           "id":  "maychu-013",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Muốn tách Inventory thành dịch vụ có dữ liệu và triển khai độc lập. Phương án nào đầy đủ nhất?",
                           "options":  [
                                           "Tách dữ liệu và giao tiếp mạng, có image và pipeline riêng",
@@ -258,7 +258,7 @@
                       },
                       {
                           "id":  "maychu-014",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "PostgreSQL dùng named volume pgdata do Compose quản lý, không external. Mỗi lần khởi tạo mới có bảng rỗng. Thêm 5 dòng, chạy down, up -d, thêm 2 dòng, chạy down -v rồi up -d. Còn bao nhiêu dòng?",
                           "options":  [
                                           "0",
@@ -274,7 +274,7 @@
                       },
                       {
                           "id":  "maychu-015",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "api và db cùng mạng Compose, db chạy PostgreSQL cổng 5432 và có ports: [\"5433:5432\"]. api dùng địa chỉ nào để kết nối trực tiếp?",
                           "options":  [
                                           "Host=db;Port=5433",
@@ -290,7 +290,7 @@
                       },
                       {
                           "id":  "maychu-016",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "Area(kind,a,b) có nhiều if tính diện tích. Cần thêm hình thang và nhiều hình sau này. Cách nào đúng tinh thần OCP nhất?",
                           "options":  [
                                           "Thêm nhánh else if mỗi khi có thêm một hình mới",
@@ -306,7 +306,7 @@
                       },
                       {
                           "id":  "maychu-017",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Trong Order, inventoryService và sự kiện là hợp đồng công khai. DbContext và repository từng module là nội bộ. Bao nhiêu dòng vượt ranh giới?\n1. await inventoryService.IsInStock(sku,qty);\n2. inventoryDb.StockItems.Single(s=\u003es.Sku==sku);\n3. await publisher.Publish(new OrderCreated(order.Id));\n4. orderDb.Orders.Add(order);\n5. catalogRepository.GetById(productId);",
                           "options":  [
                                           "2",
@@ -322,7 +322,7 @@
                       },
                       {
                           "id":  "maychu-018",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Jenkins chạy main #57, staging #12 và feature/login #8. Ba tên image là gì?\ndef name = env.BRANCH_NAME == \u0027main\u0027 ? \u0027prod\u0027 :\n           env.BRANCH_NAME == \u0027staging\u0027 ? \u0027staging\u0027 : \u0027dev\u0027\nsh \"docker build -t shop:${name}-${env.BUILD_NUMBER} .\"",
                           "options":  [
                                           "shop:prod-57, shop:dev-12, shop:dev-8",
@@ -338,7 +338,7 @@
                       },
                       {
                           "id":  "maychu-019",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Web chỉ nghe cổng 80 trên mọi giao diện container. Các cổng máy chủ ban đầu trống. Trong 8080, 8081, 80, 81 trên localhost, bao nhiêu cổng vào được web?\ndocker run -d --name a -p 8080:80 web\ndocker run -d --name b -p 8081:80 web\ndocker run -d --name c -p 80:8080 web",
                           "options":  [
                                           "4",
@@ -354,7 +354,7 @@
                       },
                       {
                           "id":  "maychu-020",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Tệp thường không có bit đặc biệt. Sau chmod 754 deploy.sh, mười ký tự đầu của ls -l là gì?",
                           "options":  [
                                           "-r-xr--rwx",
@@ -370,7 +370,7 @@
                       },
                       {
                           "id":  "maychu-021",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "IWorker yêu cầu Work và Eat. Human in Human works rồi Human eats khi gọi hai hàm. Robot.Work in Robot works, Robot.Eat chạy throw new NotSupportedException(). Không có catch. Điều gì xảy ra?\nIWorker[] team={new Human(),new Robot()};\nforeach(var w in team){ w.Work(); w.Eat(); }",
                           "options":  [
                                           "Human works → Human eats → Robot works → NotSupportedException",
@@ -386,7 +386,7 @@
                       },
                       {
                           "id":  "maychu-022",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Jenkins trên laptop clone được repo GitHub riêng tư khi Build Now. Sau push không chạy. Webhook đã bật đúng sự kiện nhưng URL dùng IP LAN không có đường từ GitHub vào. Vì sao?",
                           "options":  [
                                           "Repo private cấm webhook",
@@ -402,7 +402,7 @@
                       },
                       {
                           "id":  "maychu-023",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Jenkins chỉ cần clone một repo private. Cách cấp quyền SSH nào hẹp nhất?",
                           "options":  [
                                           "Dùng token toàn quyền của người quản trị repo",
@@ -418,7 +418,7 @@
                       },
                       {
                           "id":  "maychu-024",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "ReportService tách thành ReportGenerator, PdfExporter, EmailSender. Sau đó chỉ đổi máy chủ SMTP, giả sử địa chỉ nằm trong lớp gửi thư. Lớp nào cần sửa?",
                           "options":  [
                                           "PdfExporter",
@@ -434,7 +434,7 @@
                       },
                       {
                           "id":  "maychu-025",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "report.csv có quyền 640, chủ deploy, nhóm web. Xét deploy, bob và carol thuộc web, eve ngoài nhóm. Mọi người vào được thư mục, không ACL bổ sung. Bao nhiêu người đọc được và bao nhiêu người ghi được?",
                           "options":  [
                                           "3 đọc, 1 ghi",
@@ -450,7 +450,7 @@
                       },
                       {
                           "id":  "maychu-026",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "C# in gì khi thêm khách platinum nhưng chưa sửa hàm?\nint Discount(string type,int amount){\n  switch(type){\n    case \"silver\": return amount*5/100;\n    case \"gold\": return amount*10/100;\n    default: return 0;\n  }\n}\nConsole.WriteLine($\"{Discount(\"gold\",200)} {Discount(\"platinum\",200)} {Discount(\"silver\",200)}\");",
                           "options":  [
                                           "20 30 10",
@@ -466,7 +466,7 @@
                       },
                       {
                           "id":  "maychu-027",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "40 lập trình viên chia 8 đội. Chỉ Thanh toán cần cô lập bảo mật và tăng số bản chạy riêng mùa sale. Muốn giới hạn chi phí vận hành. Chọn phương án phù hợp nhất.",
                           "options":  [
                                           "Giữ toàn bộ ứng dụng và nhân bản cả khối khi có đợt sale",
@@ -482,7 +482,7 @@
                       },
                       {
                           "id":  "maychu-028",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Mô phỏng bằng C# thuần, bỏ khoảng trắng cuối. In gì?\nclass Session { static int n; public int Id=++n; }\nclass Job(Session s){ public int Run()=\u003es.Id; }\n// Trong Main\nJob? job=null;\nfor(int i=1;i\u003c=3;i++){\n  var scoped=new Session();\n  if(job==null) job=new Job(scoped);\n  Console.Write($\"{scoped.Id}/{job.Run()} \");\n}",
                           "options":  [
                                           "1/1 2/2 2/2",
@@ -498,7 +498,7 @@
                       },
                       {
                           "id":  "maychu-029",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "[Dựng lại từ ảnh mờ] Chỉ có /var/www/app/index.html và /var/www/app/assets/app.js, không có tệp nào khác. Bao nhiêu URL nhận chính index.html?\nlocation / { root /var/www/app; try_files $uri /index.html; }\n/assets/app.js, /products/12, /about/team, /favicon.ico",
                           "options":  [
                                           "2",
@@ -514,7 +514,7 @@
                       },
                       {
                           "id":  "maychu-030",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Lớp OrderService không nhận gì qua hàm khởi tạo. Nhược điểm chính của cách viết sau là gì?\npublic decimal Total(int id){\n  var repo=ServiceLocator.Resolve\u003cIOrderRepository\u003e();\n  var tax=ServiceLocator.Resolve\u003cITaxCalculator\u003e();\n  return tax.Apply(repo.GetSubtotal(id));\n}",
                           "options":  [
                                           "Tự động bảo đảm đủ dịch vụ khi tạo OrderService",
@@ -530,7 +530,7 @@
                       },
                       {
                           "id":  "maychu-031",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "[Dựng lại từ ảnh mờ] Tệp app.conf ban đầu 640. Chạy lần lượt hai lệnh. Quyền cuối là gì?\nchmod g+w,o+r app.conf\nchmod u-x app.conf",
                           "options":  [
                                           "-rw-r--r--",
@@ -546,7 +546,7 @@
                       },
                       {
                           "id":  "maychu-032",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "[Dựng lại từ ảnh mờ] Bucket mô phỏng bằng Dictionary. Put ghi theo khóa, Copy chép giá trị, Delete xóa đúng khóa. List lọc tiền tố và sắp tăng. Kết quả là gì?\nPut(\"images/a.jpg\",\"A\"); Put(\"images/b.jpg\",\"B\");\nPut(\"docs/c.pdf\",\"C\");\nCopy(\"images/a.jpg\",\"docs/a.jpg\");\nDelete(\"images/a.jpg\");\nConsole.WriteLine(string.Join(\",\",List(\"docs/\"))+\" \"+List(\"images/\").Count);",
                           "options":  [
                                           "docs/a.jpg,docs/c.pdf 1",
@@ -562,7 +562,7 @@
                       },
                       {
                           "id":  "maychu-033",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Ứng dụng dùng SDK S3 với MinIO. Chuyển sang R2, bucket cùng tên đã có, region và kiểu địa chỉ phù hợp, mọi thao tác đều được hỗ trợ. Đổi tối thiểu gì?",
                           "options":  [
                                           "Đổi endpoint và cặp khóa sang R2",
@@ -578,7 +578,7 @@
                       },
                       {
                           "id":  "maychu-034",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "[Dựng lại từ ảnh mờ] Sign tạo mã HMAC-SHA256 dạng Base64. C# minh họa in gì?\nstring Sign(string p,string k){\n  using var h=new HMACSHA256(Encoding.UTF8.GetBytes(k));\n  return Convert.ToBase64String(h.ComputeHash(Encoding.UTF8.GetBytes(p)));\n}\nbool Verify(string p,string t,string k)=\u003eSign(p,k)==t;\nvar s=\"user=7\"; var t=Sign(s,\"dev-key\");\nConsole.WriteLine($\"{Verify(s,t,\"dev-key\")} {Verify(s,t,\"staging-key\")} {Verify(s+\"x\",t,\"dev-key\")}\");",
                           "options":  [
                                           "True False True",
@@ -594,7 +594,7 @@
                       },
                       {
                           "id":  "maychu-035",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "[Dựng lại từ ảnh mờ] NGINX có cấu hình dưới đây. Bốn body lần lượt là /api/orders 12 MiB, /upload/avatar 8 MiB, /upload/doc 3 MiB, /api/report 25 MiB. Bao nhiêu yêu cầu bị NGINX trả 413 do kích thước?\nserver {\n  client_max_body_size 20M;\n  location /api/ { proxy_pass http://backend; }\n  location /upload/ { client_max_body_size 5M; proxy_pass http://backend; }\n}",
                           "options":  [
                                           "1",
@@ -610,7 +610,7 @@
                       },
                       {
                           "id":  "maychu-036",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Bucket không bật versioning có 3 ảnh dưới photos/2024/ và 2 ảnh dưới photos/2023/. Chuyển toàn bộ photos/2024/ sang archive/2024/. Đếm từng object được copy hoặc delete, không tính list, không dùng batch. Cần bao nhiêu thao tác?",
                           "options":  [
                                           "6",
@@ -626,7 +626,7 @@
                       },
                       {
                           "id":  "maychu-037",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "[Dựng lại từ ảnh mờ] C# 12. FakeDb thay kho thật trong bài kiểm thử. In gì?\ninterface IDb { void Save(string s); }\nclass FakeDb:IDb {\n  public int Calls=0; public List\u003cstring\u003e Rows=new();\n  public void Save(string s){ Calls++; Rows.Add(s.ToUpperInvariant()); }\n}\nclass OrderService(IDb db){\n  public void Place(string id){ db.Save(id); db.Save(id+\"-log\"); }\n}\n// Trong Main\nvar f=new FakeDb(); var service=new OrderService(f);\nservice.Place(\"a1\"); service.Place(\"b2\");\nConsole.WriteLine(f.Calls+\" \"+string.Join(\",\",f.Rows));",
                           "options":  [
                                           "4 A1,A1-LOG,B2,B2-LOG",
@@ -642,7 +642,7 @@
                       },
                       {
                           "id":  "maychu-038",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "[Dựng lại từ ảnh mờ] Trong thư mục rỗng, ba lệnh ls lần lượt liệt kê gì? Bỏ qua cách xuống dòng, giả sử LC_ALL=C.\nmkdir -p app/logs app/config\ntouch app/config/a.env app/config/b.env\ncp app/config/a.env app/logs/a.bak\nmv app/config/b.env app/logs/\nmkdir app/cache\nrmdir app/cache\nls app\nls app/logs\nls app/config",
                           "options":  [
                                           "config logs / a.bak b.env / a.env b.env",
@@ -658,7 +658,7 @@
                       },
                       {
                           "id":  "maychu-039",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "[Dựng lại từ ảnh mờ] Bốn service dùng lần lượt always, on-failure, unless-stopped và \"no\". Đã chạy ổn định, không dừng thủ công. Nếu tất cả tự thoát mã 1, rồi xét tình huống độc lập tất cả tự thoát mã 0, số service được tự khởi động lại lần lượt là bao nhiêu?",
                           "options":  [
                                           "3 và 2",
@@ -674,7 +674,7 @@
                       },
                       {
                           "id":  "maychu-040",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "[Dựng lại từ ảnh mờ] Compose có api, db, minio. api không có container_name, dùng dải cổng đủ rộng. Mọi service khởi động thành công. Có bao nhiêu container của dự án?\nservices:\n  api:\n    build: .\n    ports: [\"5000-5002:5000\"]\n  db:\n    image: postgres:16\n    environment: {POSTGRES_PASSWORD: demo_only}\n  minio:\n    image: minio/minio\n    command: server /data\n# docker compose up -d --scale api=3",
                           "options":  [
                                           "3",
@@ -690,7 +690,7 @@
                       },
                       {
                           "id":  "maychu-041",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "[Dựng lại từ ảnh mờ] A → B nghĩa là mã A tham chiếu B. Cho phép WebApi tham chiếu Infrastructure chỉ để lắp ráp DI. Có bao nhiêu cạnh hướng từ trong ra ngoài trái Clean Architecture?\nApplication → Domain\nInfrastructure → Application\nInfrastructure → Domain\nWebApi → Application\nWebApi → Infrastructure (DI)\nDomain → Infrastructure\nApplication → WebApi",
                           "options":  [
                                           "3",
@@ -706,7 +706,7 @@
                       },
                       {
                           "id":  "maychu-042",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Jenkins chạy tuần tự các stage dưới đây, không bắt lỗi, không có post. dotnet test trả mã khác 0. Bao nhiêu stage đã bắt đầu kể cả stage lỗi và bao nhiêu lệnh docker đã chạy?\nCheckout → git lấy mã\nTest → sh \u0027dotnet test\u0027\nBuild → sh \u0027docker build -t shop .\u0027\nPush → sh \u0027docker push shop\u0027\nDeploy → sh \u0027docker compose up -d\u0027",
                           "options":  [
                                           "5 và 2",
@@ -722,7 +722,7 @@
                       },
                       {
                           "id":  "maychu-043",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "[Dựng lại từ ảnh mờ] Mỗi build 40, 41, 42 đẩy shop:\u003csố\u003e và shop:latest. Tag số giữ nguyên. Sau build 42, CD nhận {\"tag\":\"41\"} và chạy docker pull shop:\u003ctag\u003e rồi chạy đúng image vừa kéo. Bản nào chạy?",
                           "options":  [
                                           "shop:latest của 42",
@@ -738,7 +738,7 @@
                       },
                       {
                           "id":  "maychu-044",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "Ứng dụng Clean Architecture đổi SQL Server sang MongoDB. Nghiệp vụ và hợp đồng kho vẫn phù hợp, độc lập công nghệ. Phần nào cần viết lại nhiều nhất?",
                           "options":  [
                                           "Viết lại tất cả tầng theo dạng tài liệu JSON",
@@ -754,7 +754,7 @@
                       },
                       {
                           "id":  "maychu-045",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "[Dựng lại từ ảnh mờ] Ban đầu không có container. app chạy liên tục. docker ps và docker ps -a sau đó liệt kê bao nhiêu container?\ndocker run -d --name c1 app\ndocker run -d --name c2 app\ndocker stop c1\ndocker run -d --name c3 app\ndocker rm c2",
                           "options":  [
                                           "1 và 2",
@@ -770,7 +770,7 @@
                       },
                       {
                           "id":  "maychu-046",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "Cách đặt lớp nào SAI theo Clean Architecture?",
                           "options":  [
                                           "PlaceOrderUseCase trong Use Cases",
@@ -786,7 +786,7 @@
                       },
                       {
                           "id":  "maychu-047",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Rect cho phép đổi W và H độc lập. C# in gì?\nclass Rect {\n  public virtual int W {get;set;}\n  public virtual int H {get;set;}\n  public int Area()=\u003eW*H;\n}\nclass Square:Rect {\n  public override int W {get=\u003ebase.W; set{base.W=value; base.H=value;}}\n  public override int H {get=\u003ebase.H; set{base.H=value; base.W=value;}}\n}\n// Trong Main\nint Test(Rect r){ r.W=5; r.H=4; return r.Area(); }\nConsole.WriteLine($\"{Test(new Rect())} {Test(new Square())}\");",
                           "options":  [
                                           "20 25",
@@ -802,7 +802,7 @@
                       },
                       {
                           "id":  "maychu-048",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "[Dựng lại từ ảnh mờ] Một worker NGINX bắt đầu chu kỳ mới, mọi backend khỏe, không retry, 12 yêu cầu qua upstream mặc định. Số lượt đến .11, .12, .13 lần lượt là gì?\nupstream shop_api {\n  server 10.0.0.11:5000 weight=3;\n  server 10.0.0.12:5000;\n  server 10.0.0.13:5000 weight=2;\n}",
                           "options":  [
                                           "3, 1, 2",
@@ -818,7 +818,7 @@
                       },
                       {
                           "id":  "maychu-049",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Dự án Shop xuất bản thành công với Shop.dll, không gắn volume. Đường dẫn nào chắc chắn có trong image cuối?\nFROM mcr.microsoft.com/dotnet/sdk:8.0 AS build\nWORKDIR /src\nCOPY . .\nRUN dotnet publish -c Release -o /out\nFROM mcr.microsoft.com/dotnet/aspnet:8.0\nWORKDIR /app\nCOPY --from=build /out .\nEXPOSE 80\nENTRYPOINT [\"dotnet\",\"Shop.dll\"]",
                           "options":  [
                                           "/src/obj/project.assets.json",
@@ -834,7 +834,7 @@
                       },
                       {
                           "id":  "maychu-050",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "[Dựng lại từ ảnh mờ] Kho chỉ có bucket img chứa a.jpg. Hai loại lỗi kế thừa Exception. Ba lần gọi cho kết quả nào?\nstring Download(string bucket,string key){\n  try {\n    if(!store.ContainsKey(bucket)) throw new NoSuchBucket();\n    if(!store[bucket].ContainsKey(key)) throw new NoSuchKey();\n    return \"OK\";\n  } catch(NoSuchKey){return \"KEY\";}\n    catch(NoSuchBucket){return \"BUCKET\";}\n}\nConsole.WriteLine(Download(\"img\",\"a.jpg\")+\",\"+Download(\"img\",\"b.jpg\")+\",\"+Download(\"tmp\",\"a.jpg\"));",
                           "options":  [
                                           "OK,OK,BUCKET",
@@ -850,7 +850,7 @@
                       },
                       {
                           "id":  "maychu-051",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "Lớp Invoice vừa tính thuế theo quy định kế toán, vừa dựng HTML theo yêu cầu marketing. Dấu hiệu rõ nhất để tách lớp là gì?",
                           "options":  [
                                           "Lớp có cả thuộc tính và phương thức",
@@ -866,7 +866,7 @@
                       },
                       {
                           "id":  "maychu-052",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "C# in gì?\nFunc\u003cint,int\u003e[] rules={x=\u003ex-20,x=\u003ex*90/100};\nint price=200;\nforeach(var f in rules) price=f(price);\nConsole.WriteLine(price);",
                           "options":  [
                                           "180",
@@ -882,7 +882,7 @@
                       },
                       {
                           "id":  "maychu-053",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "Có 12 hãng giao hàng, mỗi tháng thêm hãng mới. Checkout phải tính tổng mà không sửa thuật toán khi thêm hãng. Nên đưa phần nào vào IShippingPolicy?",
                           "options":  [
                                           "Các cột cấu hình của từng hãng",
@@ -898,7 +898,7 @@
                       },
                       {
                           "id":  "maychu-054",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "Đoạn C# sau in gì?\nFunc\u003cstring,string\u003e clean=s=\u003es.Trim();\nFunc\u003cstring,string\u003e wrap=s=\u003e\"[\"+s+\"]\";\nConsole.WriteLine(wrap(clean(\" A \"))+\"-\"+clean(wrap(\" B \")));",
                           "options":  [
                                           "[A]-[ B ]",
@@ -914,7 +914,7 @@
                       },
                       {
                           "id":  "maychu-055",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "C# 12 in gì?\ninterface IFee { int Get(int n); }\nclass Flat:IFee { public int Get(int n)=\u003e10; }\nclass PerItem:IFee { public int Get(int n)=\u003en*3; }\n// Trong Main\nIFee[] fees={new Flat(),new PerItem(),new Flat()};\nConsole.WriteLine(fees.Sum(f=\u003ef.Get(4)));",
                           "options":  [
                                           "32",
@@ -930,7 +930,7 @@
                       },
                       {
                           "id":  "maychu-056",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "Đã tách CsvExporter và PdfExporter, nhưng mỗi khi thêm định dạng phải sửa switch trong 9 controller. Muốn chỉ đăng ký một lần cho định dạng mới thì làm gì?",
                           "options":  [
                                           "Đưa switch vào từng lớp xuất",
@@ -946,7 +946,7 @@
                       },
                       {
                           "id":  "maychu-057",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Máy in thường bị buộc cài Scan và Fax dù chỉ hỗ trợ Print. Thiết kế nào giúp ứng dụng chỉ in vẫn dùng được cả máy thường và đa năng?",
                           "options":  [
                                           "Tách theo khả năng, phần in nhận IPrinter",
@@ -962,7 +962,7 @@
                       },
                       {
                           "id":  "maychu-058",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Kho gốc cam kết Find trả null nếu không có mã. Bản thay thế nào phá cam kết mà vẫn có thể biên dịch cùng chữ ký Order? Find(int id)?",
                           "options":  [
                                           "Tìm trong bộ nhớ rồi trả null khi thiếu",
@@ -978,7 +978,7 @@
                       },
                       {
                           "id":  "maychu-059",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "C# in gì?\nint n=0;\nFunc\u003cint\u003e next=()=\u003e++n;\nint a=next(); var b=next;\nConsole.WriteLine($\"{a} {b()} {next()} {n}\");",
                           "options":  [
                                           "1 2 2 2",
@@ -994,7 +994,7 @@
                       },
                       {
                           "id":  "maychu-060",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Mỗi lần Request tạo một phạm vi riêng. C# in gì khi gọi Request hai lần?\nint n=0;\nvoid Request(){\n  int? x=null;\n  int? Get()=\u003ex ??= ++n;\n  Console.Write($\"{Get()}-{Get()} \");\n}\nRequest(); Request();",
                           "options":  [
                                           "1-1 1-1",
@@ -1010,7 +1010,7 @@
                       },
                       {
                           "id":  "maychu-061",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Checkout cần đồng hồ để xét hạn voucher. Muốn kiểm thử chính xác lúc 00 giờ mà không chờ, nên làm gì?",
                           "options":  [
                                           "Nhận IClock qua constructor và truyền đồng hồ giả vào test",
@@ -1026,7 +1026,7 @@
                       },
                       {
                           "id":  "maychu-062",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "C# in gì?\nvar log=new List\u003cstring\u003e();\nAction work=()=\u003elog.Add(\"W\");\nAction audit=()=\u003e{log.Add(\"A\"); work(); log.Add(\"B\");};\naudit(); work();\nConsole.WriteLine(string.Join(\"\",log));",
                           "options":  [
                                           "WAWB",
@@ -1042,7 +1042,7 @@
                       },
                       {
                           "id":  "maychu-063",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "Trong kiến trúc ba tầng Presentation → Business → Data Access, quy ước chỉ gọi tầng liền dưới. Controller gọi thẳng SqlConnection để tính tổng tiền. Vi phạm nào rõ nhất?",
                           "options":  [
                                           "Business đang phụ thuộc Presentation",
@@ -1058,7 +1058,7 @@
                       },
                       {
                           "id":  "maychu-064",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "Application khai báo IOrderRepo. SqlRepo ở Infrastructure cài interface ấy. Khi chạy, PlaceOrder gọi repo.Save(). Phát biểu nào đúng?",
                           "options":  [
                                           "Application phải import SqlRepo mới gọi được",
@@ -1074,7 +1074,7 @@
                       },
                       {
                           "id":  "maychu-065",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "API nhận CreateOrderDto có ProductId và Qty. Giá bán phải lấy từ danh mục tin cậy. Cách xử lý nào giữ nghiệp vụ độc lập HTTP?",
                           "options":  [
                                           "Cho máy khách gửi Total và lưu thẳng",
@@ -1090,7 +1090,7 @@
                       },
                       {
                           "id":  "maychu-066",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "C# mô phỏng use case. In gì?\nint saved=0;\nstring Place(int qty){\n  if(qty\u003c=0) return \"X\";\n  saved++; return \"S\";\n}\nforeach(int q in new[]{2,0,-1,3}) Console.Write(Place(q));\nConsole.Write(saved);",
                           "options":  [
                                           "SSXS3",
@@ -1106,7 +1106,7 @@
                       },
                       {
                           "id":  "maychu-067",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "C# in gì?\nint reads=0;\nint Find(int id){ reads++; return id==7 ? 90 : 0; }\nint Total(int id,int n)=\u003en\u003e0 ? Find(id)*n : 0;\nConsole.WriteLine($\"{Total(7,2)} {Total(7,0)} {Total(8,1)} {reads}\");",
                           "options":  [
                                           "180 0 0 3",
@@ -1122,7 +1122,7 @@
                       },
                       {
                           "id":  "maychu-068",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "Program.cs của WebApi có services.AddScoped\u003cIOrderRepo, SqlRepo\u003e();. Nếu quy ước cho phép dùng WebApi làm composition root, giải thích nào đúng?",
                           "options":  [
                                           "Mỗi lần gọi Save đều tạo một SqlRepo mới",
@@ -1138,7 +1138,7 @@
                       },
                       {
                           "id":  "maychu-069",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Thư mục đều tồn tại và không có liên kết tượng trưng. pwd in gì?\ncd /srv/shop/api\ncd ../web\ncd ../../logs\npwd",
                           "options":  [
                                           "/logs",
@@ -1154,7 +1154,7 @@
                       },
                       {
                           "id":  "maychu-070",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "bob không là chủ, thuộc nhóm web. Thư mục /srv/app có nhóm web và mode 750, tệp a.txt bên trong cũng thuộc web với 640, chủ là deploy. bob vào được /srv, không có ACL khác. bob làm được gì?",
                           "options":  [
                                           "Không đi vào được app",
@@ -1170,7 +1170,7 @@
                       },
                       {
                           "id":  "maychu-071",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Không có ACL mặc định. umask 027, chương trình yêu cầu 666 cho tệp và 777 cho thư mục mới. Quyền thực tế lần lượt là gì?",
                           "options":  [
                                           "660 và 770",
@@ -1186,7 +1186,7 @@
                       },
                       {
                           "id":  "maychu-072",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Trong Bash, out ban đầu có dòng old. cat out in những dòng nào theo thứ tự?\necho A \u003e out\necho B \u003e\u003e out\necho C \u003e out\necho D \u003e\u003e out\ncat out",
                           "options":  [
                                           "Chỉ D",
@@ -1202,7 +1202,7 @@
                       },
                       {
                           "id":  "maychu-073",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Tệp 640 ban đầu thuộc alice:dev. Quản trị viên chạy chown deploy:web app.env. alice không thuộc web, bob thuộc web. Không có ACL khác, thư mục đi vào được. Ai đọc được trong ba người?",
                           "options":  [
                                           "Chỉ deploy",
@@ -1218,7 +1218,7 @@
                       },
                       {
                           "id":  "maychu-074",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Bash ở thư mục có a.log, b.log, c.txt, .old.log và thư mục sub chứa d.log. dotglob tắt. Kết quả lệnh dưới là gì?\nprintf \u0027%s\\n\u0027 *.log | wc -l",
                           "options":  [
                                           "3",
@@ -1234,7 +1234,7 @@
                       },
                       {
                           "id":  "maychu-075",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Hai container A, B tạo từ cùng image chứa /app/a.txt. Không có mount. A sửa tệp rồi bị xóa, sau đó tạo C từ image ban đầu. B và C thấy gì?",
                           "options":  [
                                           "Cả hai thấy bản sửa",
@@ -1250,7 +1250,7 @@
                       },
                       {
                           "id":  "maychu-076",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Image demo có cấu hình dưới. docker run --rm demo hello world in gì?\nFROM alpine\nENTRYPOINT [\"echo\",\"Hi\"]\nCMD [\"guest\"]",
                           "options":  [
                                           "Hi guest hello world",
@@ -1266,7 +1266,7 @@
                       },
                       {
                           "id":  "maychu-077",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Build lại cùng image nền, cache còn đủ. Chỉ Program.cs thay đổi. Bước đầu tiên mất cache do thay đổi đó là bước nào?\n1. COPY Shop.csproj ./\n2. RUN dotnet restore\n3. COPY . .\n4. RUN dotnet publish --no-restore -o /out",
                           "options":  [
                                           "2",
@@ -1282,7 +1282,7 @@
                       },
                       {
                           "id":  "maychu-078",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "App nghe 0.0.0.0:8080 trong container. Dockerfile có EXPOSE 8080. Muốn truy cập qua http://localhost:9000 trên máy chạy Docker, chọn lệnh phù hợp.",
                           "options":  [
                                           "docker run -p 9000:80 shop",
@@ -1298,7 +1298,7 @@
                       },
                       {
                           "id":  "maychu-079",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Image có /app/config/default.json. Máy chủ có thư mục /tmp/cfg chỉ chứa dev.json. Khi chạy với -v /tmp/cfg:/app/config:ro, app thấy gì trong /app/config?",
                           "options":  [
                                           "Cả hai tệp và được ghi",
@@ -1314,7 +1314,7 @@
                       },
                       {
                           "id":  "maychu-080",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Chạy docker run --name once alpine sh -c \u0027echo OK\u0027 thành công, không --rm và không restart. Ngay sau khi lệnh kết thúc, điều gì đúng?",
                           "options":  [
                                           "Container còn chạy vì có tên",
@@ -1330,7 +1330,7 @@
                       },
                       {
                           "id":  "maychu-081",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "api có depends_on: [db]. Khi khởi động, api vẫn gặp lỗi vì PostgreSQL chưa nhận kết nối. Cách xử lý sát nguyên nhân nhất?",
                           "options":  [
                                           "Đổi tên db thành localhost",
@@ -1346,7 +1346,7 @@
                       },
                       {
                           "id":  "maychu-082",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Các service chỉ nối mạng ghi bên dưới. Không có cổng công bố, proxy hay router bổ sung. Những cặp nào liên lạc trực tiếp qua mạng Compose?\nweb: [front]\napi: [front, back]\ndb: [back]",
                           "options":  [
                                           "Chỉ api–db",
@@ -1362,7 +1362,7 @@
                       },
                       {
                           "id":  "maychu-083",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "api dùng ports: [\"8080:80\"]. Trên cùng máy với mạng bridge mặc định, --scale api=3 lỗi khi cấp cổng. Nếu đã có NGINX cùng mạng, cách sửa phù hợp nhất?",
                           "options":  [
                                           "Đặt restart: always cho cả ba",
@@ -1378,7 +1378,7 @@
                       },
                       {
                           "id":  "maychu-084",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Compose khai báo volume localdata do dự án tạo và shared có external: true. Cả hai đang dùng trong dự án này, không còn tham chiếu nơi khác. Sau docker compose down -v, volume nào còn?",
                           "options":  [
                                           "Cả hai",
@@ -1394,7 +1394,7 @@
                       },
                       {
                           "id":  "maychu-085",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Shell không có biến MODE, .env chứa MODE=staging. Image đặt ENV APP_MODE=dev. Chạy compose up với cấu hình sau. APP_MODE bằng gì?\nservices:\n  api:\n    image: shop\n    environment:\n      APP_MODE: ${MODE:-prod}",
                           "options":  [
                                           "prod",
@@ -1410,7 +1410,7 @@
                       },
                       {
                           "id":  "maychu-086",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Có 2 api và 1 db chạy. Thực hiện docker compose stop api, sau đó docker compose start api. Không container nào tự thoát. Số container đang chạy sau mỗi lệnh là bao nhiêu?",
                           "options":  [
                                           "1 rồi 3",
@@ -1426,7 +1426,7 @@
                       },
                       {
                           "id":  "maychu-087",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Không có rewrite. Khách gọi /api/users/7?full=1. Backend nhận đường dẫn và truy vấn nào?\nlocation /api/ { proxy_pass http://backend/v1/; }",
                           "options":  [
                                           "/v1/api/users/7?full=1",
@@ -1442,7 +1442,7 @@
                       },
                       {
                           "id":  "maychu-088",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Không rewrite. Khách gọi /api/items. Backend nhận gì?\nlocation /api/ { proxy_pass http://backend; }",
                           "options":  [
                                           "/backend/api/items",
@@ -1458,7 +1458,7 @@
                       },
                       {
                           "id":  "maychu-089",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Yêu cầu /images/logo.png khớp khối nào? Không có location lồng nhau.\nlocation / { return 200 \"A\"; }\nlocation ^~ /images/ { return 200 \"B\"; }\nlocation ~* \\.png$ { return 200 \"C\"; }\nlocation = /images/ { return 200 \"D\"; }",
                           "options":  [
                                           "Khối A",
@@ -1474,7 +1474,7 @@
                       },
                       {
                           "id":  "maychu-090",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Hai máy a, b khỏe và một máy c được đặt backup. Một worker dùng round-robin mặc định, bắt đầu chu kỳ mới, 8 yêu cầu không lỗi. Số lượt đến a, b, c là gì?\nupstream pool { server a; server b; server c backup; }",
                           "options":  [
                                           "4, 4, 0",
@@ -1490,7 +1490,7 @@
                       },
                       {
                           "id":  "maychu-091",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "NGINX trả 502, log có connect() failed (111: Connection refused) while connecting to upstream tại api:5000. api thực tế chỉ nghe 0.0.0.0:8080 cùng mạng. Sửa gì trước?",
                           "options":  [
                                           "Đổi tên miền trên máy khách",
@@ -1506,7 +1506,7 @@
                       },
                       {
                           "id":  "maychu-092",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Quản trị viên đủ quyền chạy lệnh sau nhưng tệp mới thiếu dấu chấm phẩy. NGINX cũ đang phục vụ. Kết quả thông thường là gì?\nnginx -t \u0026\u0026 nginx -s reload",
                           "options":  [
                                           "Dừng ngay toàn bộ worker cũ",
@@ -1522,7 +1522,7 @@
                       },
                       {
                           "id":  "maychu-093",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Bucket không bật versioning. Các lệnh giả sau thành công. Có bao nhiêu object và Get(\"a/x\") trả gì?\nPut(\"a/x\",\"1\")\nPut(\"a/y\",\"2\")\nPut(\"a/x\",\"3\")\nPut(\"A/x\",\"4\")",
                           "options":  [
                                           "3 và 3",
@@ -1538,7 +1538,7 @@
                       },
                       {
                           "id":  "maychu-094",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Danh sách khóa gồm img/a, img/sub/b, img2/c, img, IMG/d. ListObjectsV2 với Prefix=\"img/\" không Delimiter và lấy đủ trang trả bao nhiêu object?",
                           "options":  [
                                           "4",
@@ -1554,7 +1554,7 @@
                       },
                       {
                           "id":  "maychu-095",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Có 2.350 khóa phù hợp. Mỗi trang tối đa 1.000, dịch vụ luôn trả đầy trang nếu còn đủ, SDK không tự phân trang. Cần tối thiểu bao nhiêu lần ListObjectsV2 và làm gì sau trang đầu?",
                           "options":  [
                                           "3 lần, lặp lại yêu cầu y hệt từ đầu",
@@ -1570,7 +1570,7 @@
                       },
                       {
                           "id":  "maychu-096",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Bucket riêng tư. Cần cho khách tải một hóa đơn trong 5 phút, không cấp tài khoản lưu trữ. Chọn cách phù hợp nhất.",
                           "options":  [
                                           "Cấp URL ký cho PUT thay vì GET",
@@ -1586,7 +1586,7 @@
                       },
                       {
                           "id":  "maychu-097",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Python ghi object vào bucket reports, Key=\"2026/a.csv\". Backend C# dùng cùng endpoint S3 và có quyền đọc. Cặp Bucket, Key nào lấy đúng object?",
                           "options":  [
                                           "reports và 2026/a.csv",
@@ -1602,7 +1602,7 @@
                       },
                       {
                           "id":  "maychu-098",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "C# dùng MemoryStream. Upload giữ luồng mở. Hàm Upload đọc từ vị trí hiện tại đến hết, không tự tua lại. Hai lần tải gửi lần lượt bao nhiêu byte?\nvar s=new MemoryStream();\ns.Write(new byte[]{65,66,67},0,3);\nUpload(s);\ns.Position=0;\nUpload(s);",
                           "options":  [
                                           "0 rồi 3",
@@ -1618,7 +1618,7 @@
                       },
                       {
                           "id":  "maychu-099",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Sau mỗi push, hệ thống build, chạy test và tạo image sẵn sàng phát hành. Production cần người phê duyệt. Mô tả nào sát nhất?",
                           "options":  [
                                           "Continuous Deployment hoàn toàn tự động lên production",
@@ -1634,7 +1634,7 @@
                       },
                       {
                           "id":  "maychu-100",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Trong Multibranch Pipeline, điều kiện cho stage Deploy là when { allOf { branch \u0027main\u0027; expression { return params.RELEASE } } }. RELEASE là boolean. Bốn build lần lượt (main,true), (main,false), (dev,true), (staging,true). Bao nhiêu build vào Deploy nếu các bước trước đều đạt?",
                           "options":  [
                                           "3",
@@ -1650,7 +1650,7 @@
                       },
                       {
                           "id":  "maychu-101",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Đoạn Jenkins Groovy chạy trong script, kiểm thử trả mã 1 và không có lỗi khác. Hai dòng echo nào xuất hiện?\ndef code=sh(script:\u0027dotnet test\u0027, returnStatus:true)\nif(code==0){ echo \u0027PUSH\u0027 } else { echo \u0027SKIP\u0027 }\necho \u0027END\u0027",
                           "options":  [
                                           "PUSH rồi END",
@@ -1666,7 +1666,7 @@
                       },
                       {
                           "id":  "maychu-102",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Jenkins dùng URL git@github.com:team/shop.git và Deploy Key. Cặp thành phần nào phải đặt đúng nơi?",
                           "options":  [
                                           "Public key ở repo, private key trong Jenkins Credentials",
@@ -1682,7 +1682,7 @@
                       },
                       {
                           "id":  "maychu-103",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Staging đã kiểm thử image có digest D. Sau đó tag staging bị trỏ sang image mới. Cách nào bảo đảm production lấy đúng nội dung đã thử nếu registry vẫn giữ D?",
                           "options":  [
                                           "Triển khai repo@sha256:\u003cgiá trị D\u003e",
@@ -1698,7 +1698,7 @@
                       },
                       {
                           "id":  "maychu-104",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Pipeline có Build thành công, Test thất bại, Deploy theo sau. Khối post toàn pipeline có always { echo \u0027CLEAN\u0027 } và success { echo \u0027OK\u0027 }. Không có bắt lỗi. Sau khi Test thất bại, phần nào trong ba việc Deploy, CLEAN, OK sẽ chạy?",
                           "options":  [
                                           "Chỉ CLEAN",
@@ -1714,7 +1714,7 @@
                       },
                       {
                           "id":  "maychu-105",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Ứng dụng đọc lần lượt giá trị mặc định, tệp môi trường, biến hệ điều hành và đối số dòng lệnh. Giá trị được nạp sau ghi đè trước. Timeout lần lượt là 30, 45, 60 và không được truyền. Kết quả là gì?",
                           "options":  [
                                           "45",
@@ -1730,7 +1730,7 @@
                       },
                       {
                           "id":  "maychu-106",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Dùng trình nạp biến môi trường mặc định của .NET, không có nguồn ưu tiên cao hơn. appsettings.json chứa {\"Storage\":{\"Bucket\":\"dev\"}}. Máy chạy có Storage__Bucket=prod. config[\"Storage:Bucket\"] đọc gì?",
                           "options":  [
                                           "null",
@@ -1746,7 +1746,7 @@
                       },
                       {
                           "id":  "maychu-107",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Cùng một image dùng ở dev, staging, production. Đâu là cách cấp mật khẩu CSDL để mỗi môi trường chỉ nhận đúng mật khẩu của mình?",
                           "options":  [
                                           "Cấp từ kho bí mật riêng theo môi trường lúc chạy",
@@ -1762,7 +1762,7 @@
                       },
                       {
                           "id":  "maychu-108",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "C# in gì khi biến DB_URL tồn tại nhưng chỉ chứa ba dấu cách?\nvar url=Environment.GetEnvironmentVariable(\"DB_URL\") ?? \"local\";\nConsole.WriteLine(string.IsNullOrWhiteSpace(url) ? \"STOP\" : \"RUN\");",
                           "options":  [
                                           "STOP",
@@ -1778,7 +1778,7 @@
                       },
                       {
                           "id":  "maychu-109",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Cần đổi cột FullName thành DisplayName trong lúc bản cũ và mới cùng chạy, có thể quay lui. Kế hoạch nào giảm nguy cơ lỗi nhất?",
                           "options":  [
                                           "Giữ hai cột đồng bộ cho đến khi hết hạn rollback",
@@ -1794,7 +1794,7 @@
                       },
                       {
                           "id":  "maychu-110",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Staging dùng CSDL thử nhưng email xác nhận lại gửi cho khách thật. Cách nào ngăn tái diễn hiệu quả nhất mà vẫn kiểm thử được luồng gửi?",
                           "options":  [
                                           "Dùng cùng tài khoản gửi thật rồi thêm chữ TEST vào tiêu đề",
@@ -1810,7 +1810,7 @@
                       },
                       {
                           "id":  "maychu-111",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Order và Inventory có giao diện công khai, bảng riêng, cùng một tiến trình và phát hành chung. Kiến trúc nào mô tả sát nhất?",
                           "options":  [
                                           "Hai microservice triển khai độc lập",
@@ -1826,7 +1826,7 @@
                       },
                       {
                           "id":  "maychu-112",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "C# in gì khi sự kiện có thể được giao lại?\nint stock=12;\nvar seen=new HashSet\u003cstring\u003e();\nvoid Handle(string id,int q){ if(seen.Add(id)) stock-=q; }\nHandle(\"A\",3); Handle(\"B\",2); Handle(\"A\",3);\nConsole.WriteLine($\"{stock} {seen.Count}\");",
                           "options":  [
                                           "7 3",
@@ -1842,7 +1842,7 @@
                       },
                       {
                           "id":  "maychu-113",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Order ghi đơn thành công rồi tiến trình tắt trước khi gửi sự kiện. Thiết kế nào giảm nguy cơ mất thông báo mà vẫn cho phép gửi lại?",
                           "options":  [
                                           "Gửi email trước khi tạo đơn",
@@ -1858,7 +1858,7 @@
                       },
                       {
                           "id":  "maychu-114",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "C# in gì nếu các hàm xử lý chạy tuần tự?\nvar log=new List\u003cstring\u003e();\nAction[] handlers={()=\u003elog.Add(\"I\"),()=\u003e{throw new Exception();},()=\u003elog.Add(\"P\")};\ntry { foreach(var h in handlers) h(); }\ncatch(Exception) { log.Add(\"E\"); }\nConsole.WriteLine(string.Join(\"\",log));",
                           "options":  [
                                           "IP",
@@ -1874,7 +1874,7 @@
                       },
                       {
                           "id":  "maychu-115",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Order đã lưu đơn và trả mã thành công. Báo cáo doanh thu nhận sự kiện sau 5 giây. Trong khoảng đó người dùng có thể thấy gì nếu báo cáo chỉ đọc dữ liệu đã tổng hợp?",
                           "options":  [
                                           "Tra được đơn nhưng báo cáo chưa tính đơn này",
@@ -1890,7 +1890,7 @@
                       },
                       {
                           "id":  "maychu-116",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Kho còn 1 sản phẩm. Hai đơn cùng kiểm tra và đều thấy còn 1 trước khi trừ. Cách nào bảo đảm tối đa một đơn giữ được hàng tại kho SQL, với một dòng duy nhất cho mã hàng và số lượng yêu cầu là 1?",
                           "options":  [
                                           "Trừ nguyên tử với điều kiện Qty\u003e=1, kiểm tra số dòng sửa",
@@ -1906,7 +1906,7 @@
                       },
                       {
                           "id":  "maychu-117",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "Invoice có 6 hàm kiểm tra mã thuế, tính thuế và làm tròn theo cùng một quy chế. Chỉ nhóm kế toán quyết định thay đổi. Kết luận nào thận trọng nhất?",
                           "options":  [
                                           "Vi phạm DIP vì có nhiều hàm",
@@ -1922,7 +1922,7 @@
                       },
                       {
                           "id":  "maychu-118",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "Hàm tính VAT dùng 8 thay vì 0,08 do lỗi gõ. Nhóm viện dẫn OCP để cấm sửa hàm. Nên làm gì?",
                           "options":  [
                                           "Tạo lớp con cho từng hóa đơn bị sai",
@@ -1938,7 +1938,7 @@
                       },
                       {
                           "id":  "maychu-119",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "C# in gì?\nint calls=0;\nFunc\u003cint,int\u003e fee=x=\u003e{calls++;return x/10;};\nint Total(int x)=\u003ex+fee(x);\nConsole.WriteLine($\"{Total(99)} {Total(10)} {calls}\");",
                           "options":  [
                                           "108 11 2",
@@ -1954,7 +1954,7 @@
                       },
                       {
                           "id":  "maychu-120",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "C# in gì?\nvar rules=new Dictionary\u003cstring,Func\u003cint,int\u003e\u003e{\n [\"vip\"]=x=\u003ex-30,[\"new\"]=x=\u003ex/2};\nint Pay(string k,int x)=\u003erules.TryGetValue(k,out var f)?f(x):x;\nConsole.WriteLine($\"{Pay(\"vip\",80)} {Pay(\"VIP\",80)} {Pay(\"new\",81)}\");",
                           "options":  [
                                           "30 80 40",
@@ -1970,7 +1970,7 @@
                       },
                       {
                           "id":  "maychu-121",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "C# in gì khi chỉ dùng quy tắc phù hợp đầu tiên?\nint Ship(int x){\n if(x\u003e=100) return 0;\n if(x\u003e=50) return 10;\n return 20;\n}\nConsole.WriteLine($\"{Ship(49)} {Ship(50)} {Ship(100)}\");",
                           "options":  [
                                           "10 10 0",
@@ -1986,7 +1986,7 @@
                       },
                       {
                           "id":  "maychu-122",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "C# in gì?\nFunc\u003cint,int\u003e basic=x=\u003ex+10;\nFunc\u003cint,int\u003e doubled=x=\u003e2*basic(x);\nFunc\u003cint,int\u003e final=x=\u003edoubled(x)-5;\nConsole.WriteLine(final(20));",
                           "options":  [
                                           "50",
@@ -2002,7 +2002,7 @@
                       },
                       {
                           "id":  "maychu-123",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "Hàm Export vừa truy vấn đơn, vừa tính hoa hồng, vừa định dạng CSV. Đổi thứ tự cột thường làm hỏng phép tính. Nên tách ở đâu để kiểm thử tiền mà không cần tệp?",
                           "options":  [
                                           "Đặt phép tính vào một hàm định dạng số tiền",
@@ -2018,7 +2018,7 @@
                       },
                       {
                           "id":  "maychu-124",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "C# in gì?\nrecord Bill(int Amount);\n// Main\nvar a=new Bill(100);\nvar b=a with { Amount=a.Amount-15 };\nvar c=b with { Amount=b.Amount+5 };\nConsole.WriteLine($\"{a.Amount} {b.Amount} {c.Amount}\");",
                           "options":  [
                                           "90 90 90",
@@ -2034,7 +2034,7 @@
                       },
                       {
                           "id":  "maychu-125",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "C# in gì?\nclass BaseFee { public int Get()=\u003e10; }\nclass VipFee:BaseFee { public new int Get()=\u003e5; }\n// Main\nVipFee v=new VipFee(); BaseFee b=v;\nConsole.WriteLine($\"{b.Get()} {v.Get()}\");",
                           "options":  [
                                           "Lỗi vì hai biến cùng trỏ một vật",
@@ -2050,7 +2050,7 @@
                       },
                       {
                           "id":  "maychu-126",
-                          "chapter":  2,
+                          "chapter":  1,
                           "text":  "Đã có IDiscount nhưng hàm Total vẫn dùng if (rule is StudentDiscount) để ép kiểu rồi gọi hàm riêng cho từng hạng. Khi thêm hạng mới vẫn phải sửa Total. Thay đổi nào giải quyết trực tiếp?",
                           "options":  [
                                           "Thêm Apply(amount) vào interface",
@@ -2066,7 +2066,7 @@
                       },
                       {
                           "id":  "maychu-127",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "DI tạo A cần B, B cần C, C lại cần A. Cả ba chỉ có constructor như mô tả, đều transient. Điều gì xảy ra khi yêu cầu A trong DI mặc định của .NET?",
                           "options":  [
                                           "Không dựng được do vòng phụ thuộc",
@@ -2082,7 +2082,7 @@
                       },
                       {
                           "id":  "maychu-128",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Dùng DI mặc định của .NET, A và B cùng cài IMsg, Name lần lượt là A và B. Với hai đăng ký dưới đây, lấy một IMsg rồi lấy IEnumerable\u003cIMsg\u003e sẽ nhận tên nào?\nservices.AddTransient\u003cIMsg,A\u003e();\nservices.AddTransient\u003cIMsg,B\u003e();",
                           "options":  [
                                           "B rồi chỉ B",
@@ -2098,7 +2098,7 @@
                       },
                       {
                           "id":  "maychu-129",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "DI .NET đăng ký S scoped. Tạo scope A, lấy S hai lần. Từ A tạo scope B, lấy S một lần rồi đóng B. Trở lại A lấy S lần nữa. Có bao nhiêu bản S được tạo?",
                           "options":  [
                                           "3",
@@ -2114,7 +2114,7 @@
                       },
                       {
                           "id":  "maychu-130",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Một singleton Report nhận một transient Stamp qua constructor và giữ trong trường. Gọi Report.Print() 5 lần, Print chỉ đọc mã Stamp. DI tạo bao nhiêu Stamp nếu không ai yêu cầu thêm?",
                           "options":  [
                                           "5",
@@ -2130,7 +2130,7 @@
                       },
                       {
                           "id":  "maychu-131",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Một scope tạo hai disposable transient và lấy cùng một disposable scoped ba lần qua DI .NET. Không ai tự Dispose. Khi scope kết thúc, có bao nhiêu đối tượng trong số này được giải phóng?",
                           "options":  [
                                           "5",
@@ -2146,7 +2146,7 @@
                       },
                       {
                           "id":  "maychu-132",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Nếu ICache chưa đăng ký, p là ServiceProvider .NET hợp lệ, hai lệnh độc lập cho kết quả nào?\np.GetService\u003cICache\u003e()\np.GetRequiredService\u003cICache\u003e()",
                           "options":  [
                                           "Cả hai trả null",
@@ -2162,7 +2162,7 @@
                       },
                       {
                           "id":  "maychu-133",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "C# in gì?\ninterface IName { string Get(); }\nclass User:IName {\n public string Get()=\u003e\"User\";\n string IName.Get()=\u003e\"Contract\";\n}\n// Main\nvar u=new User(); IName n=u;\nConsole.WriteLine(u.Get()+\" \"+n.Get());",
                           "options":  [
                                           "Contract Contract",
@@ -2178,7 +2178,7 @@
                       },
                       {
                           "id":  "maychu-134",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Lớp cha chấp nhận mọi khoản thanh toán dương, kể cả 1 đồng. Bản con nào làm cho mã gọi hợp lệ trước đây có thể thất bại?",
                           "options":  [
                                           "Nhận đủ mọi khoản dương như lớp cha",
@@ -2194,7 +2194,7 @@
                       },
                       {
                           "id":  "maychu-135",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Lớp nghiệp vụ nhận SqlMailer cụ thể qua constructor. Đánh giá đúng nhất khi muốn thay SMTP bằng dịch vụ khác độc lập?",
                           "options":  [
                                           "Đã thỏa DIP vì mọi constructor đều là interface",
@@ -2210,7 +2210,7 @@
                       },
                       {
                           "id":  "maychu-136",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "Màn hình chỉ xem lịch sử cần List. Công cụ quản trị cần thêm Delete. Cách khai báo nào giúp màn hình không thể gọi Delete qua phụ thuộc đã nhận?",
                           "options":  [
                                           "Nhận IAdmin đủ hàm và ẩn nút xóa",
@@ -2226,7 +2226,7 @@
                       },
                       {
                           "id":  "maychu-137",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "C# LINQ in gì?\nvar ids=new List\u003cint\u003e{1,2,3};\nvar q=ids.Where(x=\u003ex%2==1);\nvar snapshot=q.ToList(); ids.Add(5);\nConsole.WriteLine($\"{snapshot.Count} {q.Count()}\");",
                           "options":  [
                                           "2 3",
@@ -2242,7 +2242,7 @@
                       },
                       {
                           "id":  "maychu-138",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "C# in chuỗi gì?\nforeach(int n in new[]{2,0,1}){\n try { Console.Write(4/n); }\n catch(DivideByZeroException){ Console.Write(\"E\"); }\n finally { Console.Write(\".\"); }\n}",
                           "options":  [
                                           "2.E.",
@@ -2258,7 +2258,7 @@
                       },
                       {
                           "id":  "maychu-139",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "C# in gì?\nvar jobs=new List\u003cFunc\u003cint\u003e\u003e();\nfor(int i=0;i\u003c3;i++) jobs.Add(()=\u003ei);\nConsole.WriteLine(string.Join(\",\",jobs.Select(f=\u003ef())));",
                           "options":  [
                                           "0,1,2",
@@ -2274,7 +2274,7 @@
                       },
                       {
                           "id":  "maychu-140",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "C# in gì?\nclass Box { public int X; }\n// Main\nvoid Change(Box b){ b.X++; b=new Box{X=8}; b.X++; }\nvar a=new Box{X=2}; Change(a); Console.WriteLine(a.X);",
                           "options":  [
                                           "3",
@@ -2290,7 +2290,7 @@
                       },
                       {
                           "id":  "maychu-141",
-                          "chapter":  5,
+                          "chapter":  2,
                           "text":  "C# in gì?\nAction end=()=\u003eConsole.Write(\"X\");\nAction Wrap(string s,Action next)=\u003e()=\u003e{Console.Write(s);next();Console.Write(s);};\nvar run=Wrap(\"A\",Wrap(\"B\",end)); run();",
                           "options":  [
                                           "BAXAB",
@@ -2306,7 +2306,7 @@
                       },
                       {
                           "id":  "maychu-142",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "Quy định Domain không phụ thuộc trực tiếp hay gián tiếp vào WebApi. Có các cạnh Domain → Common, Common → WebApi, WebApi → Application, Application → Domain. Nếu cần giữ Domain → Common, phải bỏ cạnh nào để Common không còn phụ thuộc WebApi?",
                           "options":  [
                                           "Common → WebApi",
@@ -2322,7 +2322,7 @@
                       },
                       {
                           "id":  "maychu-143",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "API nhận JSON, controller chuyển thành lệnh, use case tạo Order và gọi kho lưu. Thứ tự hợp lý theo thời gian chạy là gì?",
                           "options":  [
                                           "Repository.Save → Controller → Use case → Order",
@@ -2338,7 +2338,7 @@
                       },
                       {
                           "id":  "maychu-144",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "API và công cụ nhập Excel đều tạo Product. Giá âm luôn bị cấm. Nên đặt kiểm tra bắt buộc ở đâu để hai lối vào cùng chịu quy tắc?",
                           "options":  [
                                           "Trong thao tác tạo và đổi giá của Product",
@@ -2354,7 +2354,7 @@
                       },
                       {
                           "id":  "maychu-145",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "Use case trả kết quả NotFound. Web cần HTTP 404, ứng dụng dòng lệnh cần thông báo tiếng Việt. Nên chuyển đổi tại đâu?",
                           "options":  [
                                           "Trong hàm truy vấn SQL bằng mã HTML",
@@ -2370,7 +2370,7 @@
                       },
                       {
                           "id":  "maychu-146",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "IOrderRepo trả IQueryable của ORM khiến use case gọi hàm chỉ SQL Server hỗ trợ. Rủi ro lớn nhất khi đổi nơi lưu là gì?",
                           "options":  [
                                           "Chi tiết truy vấn lọt qua hợp đồng và lan vào use case",
@@ -2386,7 +2386,7 @@
                       },
                       {
                           "id":  "maychu-147",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "A là giao diện, B là nghiệp vụ, C là truy cập dữ liệu. Có A→B, B→C, A→C. Với quy ước tầng kín chỉ gọi tầng kế tiếp, còn tầng mở cho phép gọi xuống tầng thấp hơn, số cạnh sai lần lượt là gì?",
                           "options":  [
                                           "1 và 0",
@@ -2402,7 +2402,7 @@
                       },
                       {
                           "id":  "maychu-148",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "Đặt hàng cần lưu đơn và ghi lịch sử trong cùng CSDL. Nếu ghi lịch sử lỗi thì không được giữ đơn. Phương án phù hợp nhất?",
                           "options":  [
                                           "Controller bắt mọi lỗi và vẫn trả 200",
@@ -2418,7 +2418,7 @@
                       },
                       {
                           "id":  "maychu-149",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "Muốn kiểm tra truy vấn thật có ánh xạ đúng cột decimal của PostgreSQL sang Order hay không. Bài thử nào có giá trị nhất?",
                           "options":  [
                                           "Chỉ gọi hàm cộng tiền của Order",
@@ -2434,7 +2434,7 @@
                       },
                       {
                           "id":  "maychu-150",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "Entity Account có Id, Name, PasswordHash. API danh sách cần Id và Name. Cách nào tránh vô tình gửi thêm trường khi entity mở rộng?",
                           "options":  [
                                           "Trả cả ba rồi lọc ở JavaScript",
@@ -2450,7 +2450,7 @@
                       },
                       {
                           "id":  "maychu-151",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "C# mô phỏng kho đơn. In gì?\nint reads=0;\nint Get(int id){reads++;return id*10;}\nint sum=0;\nforeach(int id in new[]{2,2,3}.Distinct()) sum+=Get(id);\nConsole.WriteLine($\"{reads} {sum}\");",
                           "options":  [
                                           "2 70",
@@ -2466,7 +2466,7 @@
                       },
                       {
                           "id":  "maychu-152",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "Domain chỉ chứa Order. Application có PlaceOrder và IOrderRepository dùng Order. Hạ tầng có SqlOrderRepository cài interface. Cặp tham chiếu nào đủ để Application biết Order và hạ tầng biết hợp đồng?",
                           "options":  [
                                           "Domain → Application và Application → Infrastructure",
@@ -2482,7 +2482,7 @@
                       },
                       {
                           "id":  "maychu-153",
-                          "chapter":  11,
+                          "chapter":  3,
                           "text":  "Đơn trên 5 triệu phải có quản lý duyệt. Gửi yêu cầu duyệt qua SMTP. Nếu thay SMTP bằng dịch vụ nhắn tin, phần nào cần giữ nguyên?",
                           "options":  [
                                           "Mật khẩu máy chủ thư",
@@ -2498,7 +2498,7 @@
                       },
                       {
                           "id":  "maychu-154",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "linh đã thuộc nhóm docker và web. Quản trị viên muốn thêm nhóm logs mà giữ các nhóm bổ sung cũ. Chọn lệnh Linux phù hợp.",
                           "options":  [
                                           "usermod -G logs linh",
@@ -2514,7 +2514,7 @@
                       },
                       {
                           "id":  "maychu-155",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Tệp thuộc an:web, mode 046. an cũng thuộc web. Không ACL, không đặc quyền, các thư mục cha cho đi qua. an có quyền nào trên nội dung tệp?",
                           "options":  [
                                           "Đọc và ghi nhờ others",
@@ -2530,7 +2530,7 @@
                       },
                       {
                           "id":  "maychu-156",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Thư mục d có quyền 711, tệp d/x có 644, cả hai do người khác sở hữu. Người ngoài biết tên x, không có ACL. Họ có thể làm gì?",
                           "options":  [
                                           "Không thể truy cập d/x dù biết tên",
@@ -2546,7 +2546,7 @@
                       },
                       {
                           "id":  "maychu-157",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Mai có wx trên thư mục chứa tệp, không có sticky bit, tệp thuộc người khác và mode 444. Hệ tệp cho ghi, không cờ đặc biệt. Dùng rm -f với tên chính xác thì sao?",
                           "options":  [
                                           "Phải thêm w cho tệp mới xóa được",
@@ -2562,7 +2562,7 @@
                       },
                       {
                           "id":  "maychu-158",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Trong thư mục rỗng trên cùng hệ tệp Linux, lệnh cuối in gì?\nprintf A \u003e a\nln a b\nprintf B \u003e\u003e b\nrm a\ncat b",
                           "options":  [
                                           "AB",
@@ -2578,7 +2578,7 @@
                       },
                       {
                           "id":  "maychu-159",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Thực hiện trong thư mục rỗng. Lệnh cuối có kết quả gì?\necho hello \u003e a\nln -s a link\nmv a b\ncat link",
                           "options":  [
                                           "Tự tạo lại a rỗng",
@@ -2594,7 +2594,7 @@
                       },
                       {
                           "id":  "maychu-160",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Tệp log có bốn dòng theo thứ tự ERROR db, INFO ok, ERROR db, ERROR api. Lệnh sau in số nào?\ngrep \u0027^ERROR\u0027 log | sort | uniq | wc -l",
                           "options":  [
                                           "2",
@@ -2610,7 +2610,7 @@
                       },
                       {
                           "id":  "maychu-161",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Có a.txt, .b.txt, sub/c.txt và thư mục folder.txt ngay tại thư mục làm việc, ngoài ra không có tệp khác. Lệnh trả bao nhiêu dòng?\nfind . -maxdepth 1 -type f -name \u0027*.txt\u0027 | wc -l",
                           "options":  [
                                           "3",
@@ -2626,7 +2626,7 @@
                       },
                       {
                           "id":  "maychu-162",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Bash mặc định không bật errexit hay pipefail. Lệnh cuối in gì?\nfalse \u0026\u0026 echo A\necho $?\ntrue | false | true\necho $?",
                           "options":  [
                                           "1 rồi 1",
@@ -2642,7 +2642,7 @@
                       },
                       {
                           "id":  "maychu-163",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Trong thư mục thiếu x, chạy lệnh Bash sau. Thông báo lỗi đi đâu?\ncat x \u003e out 2\u003e err",
                           "options":  [
                                           "Chỉ hiện trên màn hình",
@@ -2658,7 +2658,7 @@
                       },
                       {
                           "id":  "maychu-164",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Trong Bash mới, APP_TEST ban đầu chưa có. Hai shell con in gì?\nAPP_TEST=dev\nbash -c \u0027echo \"[$APP_TEST]\"\u0027\nexport APP_TEST\nbash -c \u0027echo \"[$APP_TEST]\"\u0027",
                           "options":  [
                                           "[] rồi [dev]",
@@ -2674,7 +2674,7 @@
                       },
                       {
                           "id":  "maychu-165",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "Muốn yêu cầu ứng dụng PID 4321 kết thúc có cơ hội dọn tài nguyên trước. Lệnh nào phù hợp nhất trong các lựa chọn?",
                           "options":  [
                                           "kill -STOP 4321",
@@ -2690,7 +2690,7 @@
                       },
                       {
                           "id":  "maychu-166",
-                          "chapter":  8,
+                          "chapter":  4,
                           "text":  "WSL tự gắn ổ Windows theo mặc định ở /mnt, thư mục là D:\\My Project\\api. Dùng Bash chuyển vào đó bằng lệnh nào?",
                           "options":  [
                                           "cd /mnt/d/My Project/api",
@@ -2706,7 +2706,7 @@
                       },
                       {
                           "id":  "maychu-167",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Chạy docker build -f docker/Dockerfile . tại thư mục repo. Có repo/app.csproj và repo/docker/app.csproj. Dockerfile dùng COPY app.csproj /src/. Tệp nào được lấy nếu không bị bỏ qua?",
                           "options":  [
                                           "Cả hai tệp được ghép",
@@ -2722,7 +2722,7 @@
                       },
                       {
                           "id":  "maychu-168",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  ".dockerignore chứa dòng config.env, không có ngoại lệ. Dockerfile dùng COPY config.env /app/. Tệp nằm ở gốc context nhưng không nơi nào khác. Kết quả là gì?",
                           "options":  [
                                           "Build luôn đọc được vì COPY ghi rõ tên",
@@ -2738,7 +2738,7 @@
                       },
                       {
                           "id":  "maychu-169",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Cho tệp cục bộ data.tar.gz là kho tar gzip hợp lệ. Muốn giữ nguyên tệp nén trong /app/ với hành vi mặc định, dùng gì?",
                           "options":  [
                                           "ENV data.tar.gz=/app/",
@@ -2754,7 +2754,7 @@
                       },
                       {
                           "id":  "maychu-170",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Image nền alpine, không có ENTRYPOINT. Khi build một lần rồi chạy hai container độc lập, mỗi container in gì?\nRUN echo A \u003e /tmp/x\nCMD [\"sh\",\"-c\",\"echo B \u003e\u003e /tmp/x \u0026\u0026 cat /tmp/x\"]",
                           "options":  [
                                           "Cả hai chỉ in B",
@@ -2770,7 +2770,7 @@
                       },
                       {
                           "id":  "maychu-171",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Không có ENTRYPOINT. Image khai báo hai dòng dưới trong cùng stage. docker run demo in gì?\nCMD [\"echo\",\"first\"]\nCMD [\"echo\",\"last\"]",
                           "options":  [
                                           "first rồi last",
@@ -2786,7 +2786,7 @@
                       },
                       {
                           "id":  "maychu-172",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Dockerfile dùng Alpine với cấu hình sau. Không có ENTRYPOINT. Chạy mặc định in gì?\nENV NAME=Hi\nCMD [\"echo\",\"$NAME\"]",
                           "options":  [
                                           "$NAME",
@@ -2802,7 +2802,7 @@
                       },
                       {
                           "id":  "maychu-173",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Image Linux có các bước sau. docker run không truyền -w. pwd in gì?\nWORKDIR /srv\nWORKDIR shop\nWORKDIR api\nCMD [\"pwd\"]",
                           "options":  [
                                           "/srv/shop/api",
@@ -2818,7 +2818,7 @@
                       },
                       {
                           "id":  "maychu-174",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Dockerfile sau FROM có ARG V=1 rồi ENV APP_VERSION=$V. Build với --build-arg V=7. Chạy không ghi đè, image nền không có V. Ứng dụng đọc APP_VERSION và V được gì?",
                           "options":  [
                                           "7 và 7",
@@ -2834,7 +2834,7 @@
                       },
                       {
                           "id":  "maychu-175",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Container c được tạo không có --rm hoặc volume tại /tmp. Trong c đã ghi /tmp/x. Chạy docker stop c rồi docker start c, tiến trình khởi động không đụng tệp. Điều gì đúng?",
                           "options":  [
                                           "Tệp trở thành một phần của image gốc",
@@ -2850,7 +2850,7 @@
                       },
                       {
                           "id":  "maychu-176",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Lệnh docker run --rm --name task alpine echo done chạy xong. Image alpine đã tồn tại từ trước. Điều gì còn lại?",
                           "options":  [
                                           "Cả image lẫn task đều bị gỡ",
@@ -2866,7 +2866,7 @@
                       },
                       {
                           "id":  "maychu-177",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Ban đầu chỉ có shop:1. Thực hiện docker tag shop:1 shop:test rồi docker image rm shop:1 thành công. shop:test thế nào?",
                           "options":  [
                                           "Trỏ sang image mới được build tự động",
@@ -2882,7 +2882,7 @@
                       },
                       {
                           "id":  "maychu-178",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Chạy docker run -p 127.0.0.1:9000:80 web. Với mạng Docker hiện đại mặc định, không proxy thêm, mục đích của 127.0.0.1 là gì?",
                           "options":  [
                                           "Giới hạn cổng công bố vào địa chỉ vòng lặp của máy chủ",
@@ -2898,7 +2898,7 @@
                       },
                       {
                           "id":  "maychu-179",
-                          "chapter":  7,
+                          "chapter":  5,
                           "text":  "Dockerfile có stage build tạo /out/app, stage test kế thừa build, stage runtime chỉ chép app. Muốn tạo image dừng tại test, chọn lệnh nào?",
                           "options":  [
                                           "docker build --build-arg target=test .",
@@ -2914,7 +2914,7 @@
                       },
                       {
                           "id":  "maychu-180",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Đã sửa API_URL trong environment của compose.yaml. Image giữ nguyên. docker compose restart api vẫn dùng giá trị cũ. Cách cập nhật chắc chắn cho api là gì?",
                           "options":  [
                                           "docker compose restart api lần nữa",
@@ -2930,7 +2930,7 @@
                       },
                       {
                           "id":  "maychu-181",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Cùng tệp compose có service db và volume tên logic data, không external, không đặt name cụ thể. Chạy với -p blue và -p green, không có xung đột cổng. Có mấy volume data và vì sao?",
                           "options":  [
                                           "Một, vì cùng dùng từ data",
@@ -2946,7 +2946,7 @@
                       },
                       {
                           "id":  "maychu-182",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "api phụ thuộc db, worker cũng phụ thuộc db. Không có phụ thuộc khác. Từ trạng thái chưa chạy, docker compose up -d api khởi động gì?",
                           "options":  [
                                           "Chỉ api",
@@ -2962,7 +2962,7 @@
                       },
                       {
                           "id":  "maychu-183",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Trong dự án chưa có container, api khai báo depends_on db. Lệnh docker compose up -d --no-deps api yêu cầu tạo service nào, chưa xét ứng dụng có chạy thành công không?",
                           "options":  [
                                           "Không service nào vì luôn bị cấm",
@@ -2978,7 +2978,7 @@
                       },
                       {
                           "id":  "maychu-184",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "web và db không có profiles, tool có profiles: [debug], không có depends_on. Khi không bật profile rồi khi bật --profile debug và dùng up cho cả dự án, số service được chọn lần lượt là gì?",
                           "options":  [
                                           "3 rồi 3",
@@ -2994,7 +2994,7 @@
                       },
                       {
                           "id":  "maychu-185",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Shell đã export MODE thành chuỗi rỗng. Hai giá trị Compose A và B sau nội suy lần lượt là gì?\nA: \"${MODE-dev}\"\nB: \"${MODE:-dev}\"",
                           "options":  [
                                           "Đều là chuỗi rỗng",
@@ -3010,7 +3010,7 @@
                       },
                       {
                           "id":  "maychu-186",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Image chứa ENV LEVEL=info, file app.env có LEVEL=debug. Service khai báo env_file: app.env và environment: {LEVEL: warn}. Chạy up bình thường. LEVEL trong container là gì?",
                           "options":  [
                                           "debug",
@@ -3026,7 +3026,7 @@
                       },
                       {
                           "id":  "maychu-187",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "db được tạo lại với địa chỉ IP mới nhưng giữ tên service. api đang giữ kết nối cũ bị ngắt. Cách khôi phục bền vững nhất là gì?",
                           "options":  [
                                           "Tra lại tên db rồi kết nối lại",
@@ -3042,7 +3042,7 @@
                       },
                       {
                           "id":  "maychu-188",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Container có healthcheck thất bại liên tục, tiến trình chính vẫn sống. Chỉ dùng Docker Compose thông thường với restart: always, không có công cụ giám sát ngoài. Điều gì có thể xảy ra?",
                           "options":  [
                                           "Container vẫn running nhưng unhealthy",
@@ -3058,7 +3058,7 @@
                       },
                       {
                           "id":  "maychu-189",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Một container đã chạy ổn định, restart: \"on-failure:2\". Sau đó mỗi lượt đều thoát nhanh với mã 1, bộ đếm không được đặt lại. Tối đa có mấy lượt chạy kể cả ban đầu?",
                           "options":  [
                                           "4",
@@ -3074,7 +3074,7 @@
                       },
                       {
                           "id":  "maychu-190",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Compose có web với ports: [\"80\"] và docker compose up -d thành công. Lệnh nào cho biết cổng máy chủ thực tế ánh xạ đến 80 của web?",
                           "options":  [
                                           "docker compose port web 80",
@@ -3090,7 +3090,7 @@
                       },
                       {
                           "id":  "maychu-191",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Image có /data/a.txt. Lần đầu gắn một named volume mới hoàn toàn rỗng vào /data, không bật nocopy. Theo mặc định Docker làm gì?",
                           "options":  [
                                           "Từ chối chạy vì /data có dữ liệu",
@@ -3106,7 +3106,7 @@
                       },
                       {
                           "id":  "maychu-192",
-                          "chapter":  9,
+                          "chapter":  6,
                           "text":  "Dự án đang có một api và một db đang chạy. Chạy docker compose run --rm --no-deps api echo ok, không có ENTRYPOINT cản lệnh. Sau khi lệnh kết thúc, còn bao nhiêu container của dự án?",
                           "options":  [
                                           "0",
@@ -3122,7 +3122,7 @@
                       },
                       {
                           "id":  "maychu-193",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Hai server cùng listen 80. A là default_server, server_name a.test. B có server_name b.test. Yêu cầu hợp lệ với Host b.test rồi Host other.test lần lượt tới đâu?",
                           "options":  [
                                           "Cả hai tới A",
@@ -3138,7 +3138,7 @@
                       },
                       {
                           "id":  "maychu-194",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "NGINX có location = /health trả 200 và location / trả 404. GET /health?full=1 rồi GET /health/ nhận mã nào?",
                           "options":  [
                                           "200 rồi 404",
@@ -3154,7 +3154,7 @@
                       },
                       {
                           "id":  "maychu-195",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Không có location lồng nhau. Với /img/a.jpg, khối nào được chọn?\nlocation /img/ { return 201; }\nlocation ~ \\.jpg$ { return 202; }\nlocation ~ ^/img/ { return 203; }",
                           "options":  [
                                           "203",
@@ -3170,7 +3170,7 @@
                       },
                       {
                           "id":  "maychu-196",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Hai cấu hình độc lập phục vụ /pic/a.png. Cấu hình 1 dùng location /pic/ { root /srv/; }, cấu hình 2 dùng location /pic/ { alias /srv/; }. Đường dẫn đĩa lần lượt là gì?",
                           "options":  [
                                           "/srv/a.png và /srv/pic/a.png",
@@ -3186,7 +3186,7 @@
                       },
                       {
                           "id":  "maychu-197",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Ba backend cùng trọng số, đều khỏe, đang có 7, 2, 4 kết nối hoạt động. Dùng least_conn, yêu cầu tiếp theo tới đâu?",
                           "options":  [
                                           "Máy thứ ba",
@@ -3202,7 +3202,7 @@
                       },
                       {
                           "id":  "maychu-198",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Nhiều khách cùng ra Internet qua một địa chỉ NAT. NGINX chỉ thấy địa chỉ đó và dùng ip_hash với danh sách backend ổn định, tất cả đều khỏe. Rủi ro nào đáng chú ý?",
                           "options":  [
                                           "Nhiều khách có thể dồn vào một backend",
@@ -3218,7 +3218,7 @@
                       },
                       {
                           "id":  "maychu-199",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "NGINX kết nối được tới backend. proxy_read_timeout 5s, backend im lặng 8 giây trước khi gửi header, không retry hay trang lỗi tùy chỉnh. Mã thường nhận là gì?",
                           "options":  [
                                           "301",
@@ -3234,7 +3234,7 @@
                       },
                       {
                           "id":  "maychu-200",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "proxy_read_timeout 5s. Backend gửi header ngay, rồi mỗi 4 giây gửi một phần dữ liệu, đủ 4 phần trong 16 giây. Không còn giới hạn khác. Nhận định nào đúng?",
                           "options":  [
                                           "Không timeout, mỗi khoảng nghỉ chỉ 4 giây",
@@ -3250,7 +3250,7 @@
                       },
                       {
                           "id":  "maychu-201",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "NGINX nhận X-Forwarded-For: 203.0.113.8 từ proxy tin cậy có IP 10.0.0.2. $remote_addr vẫn là 10.0.0.2. Giá trị $proxy_add_x_forwarded_for là gì?",
                           "options":  [
                                           "203.0.113.8, 10.0.0.2",
@@ -3266,7 +3266,7 @@
                       },
                       {
                           "id":  "maychu-202",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Cấu hình location / { try_files $uri $uri/ =404; }. Không có tệp hay thư mục /orders/9 trên đĩa, không có quy tắc khác. GET /orders/9 nhận gì?",
                           "options":  [
                                           "301 sang /orders",
@@ -3282,7 +3282,7 @@
                       },
                       {
                           "id":  "maychu-203",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Không có cấu hình khác ảnh hưởng. GET /old/7 nhận mã nào?\nlocation /old/ { rewrite ^/old/(.*)$ /new/$1 last; }\nlocation /new/ { return 201; }\nlocation / { return 404; }",
                           "options":  [
                                           "201",
@@ -3298,7 +3298,7 @@
                       },
                       {
                           "id":  "maychu-204",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Một upstream gồm A weight=5 down, B weight=2, C weight=1. Một worker bắt đầu chu kỳ mới, không lỗi. 9 lượt mặc định chia A, B, C ra sao?",
                           "options":  [
                                           "0, 5, 4",
@@ -3314,7 +3314,7 @@
                       },
                       {
                           "id":  "maychu-205",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "Không rewrite, cấu hình location /api/ { proxy_pass http://svc/v2; }. Backend nhận đường dẫn nào khi khách gọi /api/items?",
                           "options":  [
                                           "/v2/api/items",
@@ -3330,7 +3330,7 @@
                       },
                       {
                           "id":  "maychu-206",
-                          "chapter":  3,
+                          "chapter":  7,
                           "text":  "NGINX và api chạy ở hai container chung mạng, api công bố 9000:5000. Trong NGINX, proxy_pass http://localhost:9000; báo lỗi. Đích trực tiếp nào đúng nếu api nghe mọi giao diện cổng 5000?",
                           "options":  [
                                           "http://localhost:5000",
@@ -3346,7 +3346,7 @@
                       },
                       {
                           "id":  "maychu-207",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Bucket S3 thông thường đã bật versioning. Ghi v1 rồi v2 cùng key k, sau đó DeleteObject(k) không truyền versionId. Điều gì xảy ra nếu không có lifecycle dọn dữ liệu?",
                           "options":  [
                                           "Vĩnh viễn xóa cả hai phiên bản",
@@ -3362,7 +3362,7 @@
                       },
                       {
                           "id":  "maychu-208",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "S3 đang có v1, v2 và một delete marker mới nhất cho cùng key. Không có thay đổi khác. Nếu xóa đúng phiên bản marker bằng versionId của nó, GET thông thường nhận gì?",
                           "options":  [
                                           "Không thể đọc cho tới khi tải lại",
@@ -3378,7 +3378,7 @@
                       },
                       {
                           "id":  "maychu-209",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Tệp 23 MiB được chia thành các phần 5 MiB, riêng phần cuối có thể nhỏ hơn. Không thử lại. Cần bao nhiêu lần UploadPart, không tính khởi tạo và hoàn tất?",
                           "options":  [
                                           "5",
@@ -3394,7 +3394,7 @@
                       },
                       {
                           "id":  "maychu-210",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Đã tải thành công phần 1 và 3 của một phiên multipart S3. Phần 2 lỗi, phiên vẫn hợp lệ. Muốn hoàn tất đúng dữ liệu và giảm lượng gửi lại, chọn cách nào?",
                           "options":  [
                                           "Tải lại phần 2 cùng phiên rồi hoàn tất theo thứ tự",
@@ -3410,7 +3410,7 @@
                       },
                       {
                           "id":  "maychu-211",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Tài khoản chỉ được GetObject cho reports/a.csv, không được ListBucket. Không có quyền hoặc cấm nào khác ảnh hưởng. Kết quả nào phù hợp?",
                           "options":  [
                                           "Đọc được mọi tệp cùng đuôi csv",
@@ -3426,7 +3426,7 @@
                       },
                       {
                           "id":  "maychu-212",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Muốn kiểm tra Content-Type và Content-Length của object S3 có sẵn mà không tải nội dung về. Chọn thao tác nào nếu có quyền?",
                           "options":  [
                                           "PutObject",
@@ -3442,7 +3442,7 @@
                       },
                       {
                           "id":  "maychu-213",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Có các key docs/a.txt, docs/2025/b.txt, docs/2025/c.txt, docs/2026/d.txt. ListObjectsV2 với Prefix=\"docs/\" và Delimiter=\"/\", không phân trang. Số mục Contents và CommonPrefixes là bao nhiêu?",
                           "options":  [
                                           "4 và 0",
@@ -3458,7 +3458,7 @@
                       },
                       {
                           "id":  "maychu-214",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Hai người cùng tải avatar.png vào một bucket không versioning. Hệ thống phải giữ cả hai và vẫn tra cứu theo người dùng. Cách đặt key nào phù hợp nhất?",
                           "options":  [
                                           "Luôn dùng avatars/avatar.png",
@@ -3474,7 +3474,7 @@
                       },
                       {
                           "id":  "maychu-215",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Hàm đọc stream trả số byte từng lượt là 4, 4, 2, 0. C# dừng khi gặp 0. total và calls là gì?\nint total=0,calls=0;\nforeach(int n in new[]{4,4,2,0}){\n calls++; if(n==0) break; total+=n;\n}\nConsole.WriteLine($\"{total} {calls}\");",
                           "options":  [
                                           "10 3",
@@ -3490,7 +3490,7 @@
                       },
                       {
                           "id":  "maychu-216",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Mô phỏng kho không versioning. Python in gì?\nb = {}\nfor k in [\u0027a\u0027,\u0027b\u0027,\u0027a\u0027,\u0027c\u0027]:\n    b[k] = len(b)\nprint(len(b), b[\u0027a\u0027], b[\u0027c\u0027])",
                           "options":  [
                                           "4 2 3",
@@ -3506,7 +3506,7 @@
                       },
                       {
                           "id":  "maychu-217",
-                          "chapter":  10,
+                          "chapter":  8,
                           "text":  "Chuyển key old sang new bằng CopyObject rồi DeleteObject. Bước chép được xác nhận thành công, bước xóa bị từ chối. Không có thao tác khác. Trạng thái nào đúng?",
                           "options":  [
                                           "Không còn key nào",
@@ -3522,7 +3522,7 @@
                       },
                       {
                           "id":  "maychu-218",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Build mất 3 phút. Sau đó Unit 4 phút và Integration 7 phút chạy song song trên đủ agent. Deploy 2 phút chờ cả hai đạt. Không có thời gian chờ khác. Tổng thời gian là bao nhiêu?",
                           "options":  [
                                           "9 phút",
@@ -3538,7 +3538,7 @@
                       },
                       {
                           "id":  "maychu-219",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Jenkins chạy kiểm thử song song với failFast true. Unit thất bại khi Integration còn chạy. Không có cơ chế bắt lỗi. Ý nghĩa của failFast là gì?",
                           "options":  [
                                           "Bỏ qua Unit để Deploy ngay",
@@ -3554,7 +3554,7 @@
                       },
                       {
                           "id":  "maychu-220",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Jenkins chạy retry(3) { sh \u0027test-app\u0027 }. Hai lần đầu lệnh trả 1, lần thứ ba trả 0. Không còn lỗi khác. Kết quả khối là gì?",
                           "options":  [
                                           "Dừng ngay lần đầu và thất bại",
@@ -3570,7 +3570,7 @@
                       },
                       {
                           "id":  "maychu-221",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Trong Jenkins script, sh trả 2. Đoạn dưới in thông báo nào trong hai chuỗi do echo tạo?\ndef rc=sh(script:\u0027check\u0027, returnStatus:true)\nif(rc!=0){ echo \u0027FAIL\u0027; error(\u0027stop\u0027) }\necho \u0027DEPLOY\u0027",
                           "options":  [
                                           "Không in chuỗi nào",
@@ -3586,7 +3586,7 @@
                       },
                       {
                           "id":  "maychu-222",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Jenkins Groovy có def n=8. Hai lệnh echo \u0027shop:$n\u0027 và echo \"shop:$n\" trong script lần lượt hiển thị gì?",
                           "options":  [
                                           "shop:8 rồi shop:8",
@@ -3602,7 +3602,7 @@
                       },
                       {
                           "id":  "maychu-223",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "GitHub báo webhook đã nhận phản hồi thành công. Jenkins bắt đầu job nhưng Checkout báo Permission denied (publickey). Nên kiểm tra trước phần nào?",
                           "options":  [
                                           "Khóa SSH của job và quyền trên repo đích",
@@ -3618,7 +3618,7 @@
                       },
                       {
                           "id":  "maychu-224",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Checkout repo private thành công bằng SSH, build thành công nhưng docker push registry.example/team/app:7 trả denied. Nên kiểm tra quyền nào?",
                           "options":  [
                                           "Quyền ghi trên Deploy Key đã dùng để clone mã từ GitHub",
@@ -3634,7 +3634,7 @@
                       },
                       {
                           "id":  "maychu-225",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Stage Build chạy agent A tạo app.zip, stage Test ở agent B với workspace tách biệt. Muốn truyền đúng tệp nhỏ trong cùng build Jenkins. Cặp bước nào phù hợp?",
                           "options":  [
                                           "stash ở A và unstash ở B",
@@ -3650,7 +3650,7 @@
                       },
                       {
                           "id":  "maychu-226",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Stage chạy khi anyOf gồm branch \u0027main\u0027 hoặc branch \u0027staging\u0027. Bốn build thuộc dev, main, staging và feature/main. Dùng tên nhánh chính xác, bao nhiêu lần stage chạy?",
                           "options":  [
                                           "2",
@@ -3666,7 +3666,7 @@
                       },
                       {
                           "id":  "maychu-227",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Lệnh test thất bại nhưng đã ghi reports/test.xml. Muốn Jenkins vẫn thu kết quả JUnit kể cả khi bước test lỗi. Đặt bước junit ở đâu trong các lựa chọn?",
                           "options":  [
                                           "Chỉ trong post success",
@@ -3682,7 +3682,7 @@
                       },
                       {
                           "id":  "maychu-228",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Build 51 chạy chậm, 52 hoàn thành và đẩy latest trước. Sau đó 51 đẩy cùng nhãn latest thành công. Registry cho phép ghi đè tag, không có lần ghi khác. latest trỏ tới đâu?",
                           "options":  [
                                           "Build 51",
@@ -3698,7 +3698,7 @@
                       },
                       {
                           "id":  "maychu-229",
-                          "chapter":  1,
+                          "chapter":  9,
                           "text":  "Trong pipeline, Build và Test đã đạt. Stage tiếp theo chờ input phê duyệt thủ công trước khi Deploy. Chưa có người duyệt, không timeout. Điều gì đúng?",
                           "options":  [
                                           "Jenkins tự suy ra đồng ý từ nhánh main",
@@ -3714,7 +3714,7 @@
                       },
                       {
                           "id":  "maychu-230",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "ASP.NET Core dùng WebApplication.CreateBuilder mặc định, môi trường là Staging. appsettings.json đặt Color=blue, appsettings.Staging.json đặt green, appsettings.Production.json đặt red. Không nguồn khác đặt Color. Đọc được gì?",
                           "options":  [
                                           "blue",
@@ -3730,7 +3730,7 @@
                       },
                       {
                           "id":  "maychu-231",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "ASP.NET Core dùng cấu hình ứng dụng mặc định. appsettings.json đặt Limit=10, biến môi trường Limit=20, lệnh khởi động có --Limit=30. Không thêm provider khác. Giá trị Limit là gì?",
                           "options":  [
                                           "30",
@@ -3746,7 +3746,7 @@
                       },
                       {
                           "id":  "maychu-232",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "C# so chuỗi trực tiếp, biến env bằng \"Staging\". Đoạn sau in gì?\nstring env=\"Staging\";\nvar db=env==\"staging\" ? \"test\" : \"default\";\nConsole.WriteLine(db);",
                           "options":  [
                                           "Lỗi biên dịch",
@@ -3762,7 +3762,7 @@
                       },
                       {
                           "id":  "maychu-233",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Bốn giá trị gồm địa chỉ API công khai, số bản sao, mức log và mật khẩu SMTP. Giá trị nào cần quản lý như bí mật xác thực?",
                           "options":  [
                                           "Số bản sao",
@@ -3778,7 +3778,7 @@
                       },
                       {
                           "id":  "maychu-234",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Frontend đã biên dịch một lần, công cụ build đã thay API_URL bằng chuỗi https://dev.example trong tệp JavaScript tĩnh. NGINX chỉ trả tệp, không có cơ chế thay biến khi chạy. Đổi biến container thành địa chỉ prod thì trình duyệt gọi đâu?",
                           "options":  [
                                           "Luôn tự chuyển sang prod",
@@ -3794,7 +3794,7 @@
                       },
                       {
                           "id":  "maychu-235",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Biến PORT=\"abc\". C# in gì?\nvar raw=\"abc\";\nif(!int.TryParse(raw,out var p) || p\u003c1 || p\u003e65535)\n Console.WriteLine(\"INVALID\");\nelse Console.WriteLine(p);",
                           "options":  [
                                           "abc",
@@ -3810,7 +3810,7 @@
                       },
                       {
                           "id":  "maychu-236",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Dev và production cùng dùng bucket uploads, cùng ghi key user/7.png. Không bật versioning. Sau khi dev ghi ảnh thử cuối cùng, production thấy ảnh thử. Cách nào xử lý trực tiếp nguyên nhân?",
                           "options":  [
                                           "Tăng số replica production",
@@ -3826,7 +3826,7 @@
                       },
                       {
                           "id":  "maychu-237",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Dịch vụ hỗ trợ đồng thời hai khóa. Muốn thay khóa định kỳ không gián đoạn, khóa cũ chưa bị lộ. Trình tự nào hợp lý?",
                           "options":  [
                                           "Cấp mới, chuyển và kiểm tra, rồi thu hồi khóa cũ",
@@ -3842,7 +3842,7 @@
                       },
                       {
                           "id":  "maychu-238",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Biến DB_HOST không tồn tại. Tại production, đoạn C# sau ghi gì?\nstring env=\"prod\"; string? host=null;\nvar value=host ?? (env==\"dev\" ? \"localhost\" : null);\nConsole.WriteLine(value ?? \"STOP\");",
                           "options":  [
                                           "Dòng rỗng",
@@ -3858,7 +3858,7 @@
                       },
                       {
                           "id":  "maychu-239",
-                          "chapter":  4,
+                          "chapter":  10,
                           "text":  "Hai môi trường chạy cùng digest. Production thành công, staging báo column phone does not exist. Cần kiểm tra gì trước nếu kết nối đều thông?",
                           "options":  [
                                           "Font hiển thị của trang đăng nhập",
@@ -3874,7 +3874,7 @@
                       },
                       {
                           "id":  "maychu-240",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Cửa hàng chia mã thành các thư mục Controllers, Services và Repositories dùng chung toàn hệ thống, mọi chức năng đều được truy cập bảng của nhau. Bước nào tạo ranh giới nghiệp vụ rõ hơn?",
                           "options":  [
                                           "Đưa tất cả repository vào một lớp cha",
@@ -3890,7 +3890,7 @@
                       },
                       {
                           "id":  "maychu-241",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Order gọi Inventory.Reserve, hàm này bắt buộc gọi ngược Order.Confirm, rồi Confirm lại gọi Reserve cùng điều kiện, không có điểm dừng. Sửa thiết kế nào rõ nhất?",
                           "options":  [
                                           "Use case điều phối, Reserve chỉ trả kết quả",
@@ -3906,7 +3906,7 @@
                       },
                       {
                           "id":  "maychu-242",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Order muốn yêu cầu kho thực hiện đúng một việc giữ 3 món, sau đó thông báo đơn đã tạo để nhiều module tùy chọn xử lý. Cặp tên nào hợp ý nghĩa nhất?",
                           "options":  [
                                           "Sự kiện ReserveStock rồi lệnh OrderCreated",
@@ -3922,7 +3922,7 @@
                       },
                       {
                           "id":  "maychu-243",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Hai dịch vụ có CSDL riêng. Đã giữ kho thành công nhưng thanh toán bị từ chối dứt điểm. Không có giao dịch phân tán. Theo quy trình Saga hủy đơn, bước bù nào phù hợp?",
                           "options":  [
                                           "Gửi sự kiện đơn đã thanh toán thành công",
@@ -3938,7 +3938,7 @@
                       },
                       {
                           "id":  "maychu-244",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Order gửi lệnh thu tiền rồi hết thời gian chờ. Chưa biết cổng thanh toán đã xử lý hay chưa. Cách hạn chế thu hai lần khi cổng hỗ trợ idempotency key là gì?",
                           "options":  [
                                           "Tạo một mã mới và gửi lại giao dịch ngay mỗi khi hết thời gian chờ",
@@ -3954,7 +3954,7 @@
                       },
                       {
                           "id":  "maychu-245",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Bản ghi ban đầu version=0. Chỉ áp dụng sự kiện có phiên bản lớn hơn hiện tại, mỗi sự kiện chứa trạng thái đầy đủ. C# in gì?\nint v=0; string state=\"New\";\nforeach(var e in new[]{(2,\"Paid\"),(1,\"Created\"),(3,\"Sent\"),(2,\"Paid\")})\n if(e.Item1\u003ev){v=e.Item1;state=e.Item2;}\nConsole.WriteLine($\"{v} {state}\");",
                           "options":  [
                                           "3 Sent",
@@ -3970,7 +3970,7 @@
                       },
                       {
                           "id":  "maychu-246",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Mỗi bản ứng dụng nguyên khối cần 2 CPU. Muốn đủ tải kho phải chạy 5 bản. Nếu tách, phần còn lại cần 2 bản mỗi bản 1 CPU, kho cần 5 bản mỗi bản 1 CPU. Bỏ qua chi phí khác. Hai phương án dùng lần lượt bao nhiêu CPU?",
                           "options":  [
                                           "7 và 10",
@@ -3986,7 +3986,7 @@
                       },
                       {
                           "id":  "maychu-247",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Báo cáo cần tổng hợp đơn và kho nhưng quy định cấm truy vấn thẳng bảng nội bộ module khác. Dữ liệu có thể chậm vài giây. Phương án nào giảm gọi qua lại khi xem báo cáo?",
                           "options":  [
                                           "Cho báo cáo quyền ghi cả hai schema",
@@ -4002,7 +4002,7 @@
                       },
                       {
                           "id":  "maychu-248",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Hai lời gọi độc lập tới kho và vận chuyển mất 120 ms và 80 ms. Sau khi có đủ hai kết quả cần 30 ms để xác nhận. Bỏ qua chi phí khác. Thời gian tuần tự rồi song song là bao nhiêu?",
                           "options":  [
                                           "200 ms và 120 ms",
@@ -4018,7 +4018,7 @@
                       },
                       {
                           "id":  "maychu-249",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "Một ứng dụng có ba tiến trình độc lập sau khi scale. Mỗi tiến trình có danh sách subscriber trong RAM riêng. Tiến trình A gọi Publish một lần, không broker, không IPC. Tiến trình nào tự nhận qua bus đó?",
                           "options":  [
                                           "Bất kỳ tiến trình nào gần CSDL nhất",
@@ -4034,7 +4034,7 @@
                       },
                       {
                           "id":  "maychu-250",
-                          "chapter":  6,
+                          "chapter":  11,
                           "text":  "OrderCreated bản cũ có orderId và total. Consumer cũ yêu cầu đủ hai trường này nhưng bỏ qua trường lạ. Thay đổi nào tương thích với consumer đó?",
                           "options":  [
                                           "Xóa total vì consumer có thể tự đoán",
